@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.Runtime.InteropServices;
 using System;
-using UnityEditor.VersionControl;
 
 public class WindowTransparent : MonoBehaviour
 {
@@ -20,6 +19,7 @@ public class WindowTransparent : MonoBehaviour
     }
     [DllImport("user32.dll")]
     static extern IntPtr GetActiveWindow();
+    //获取活动窗口句柄
 
     [DllImport("Dwmapi.dll")]
     static extern uint DwmExtendFrameIntoClientArea(IntPtr hWnd, ref MARGINS margins);
@@ -31,5 +31,6 @@ public class WindowTransparent : MonoBehaviour
 
         IntPtr hWnd = GetActiveWindow();
         MARGINS margins = new MARGINS { cxLeftWidth = -1 };
+        DwmExtendFrameIntoClientArea(hWnd, ref margins);
     }
 }
