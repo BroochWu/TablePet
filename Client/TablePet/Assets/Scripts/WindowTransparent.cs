@@ -30,12 +30,12 @@ public class WindowTransparent : MonoBehaviour
     [DllImport("user32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     static extern bool SetWindowPos(
-        IntPtr hWnd, 
-        IntPtr hWndInsertAfter, 
-        int X, 
-        int Y, 
-        int cx, 
-        int cy, 
+        IntPtr hWnd,
+        IntPtr hWndInsertAfter,
+        int X,
+        int Y,
+        int cx,
+        int cy,
         uint uFlags
     );
 
@@ -58,8 +58,9 @@ public class WindowTransparent : MonoBehaviour
         // 设置窗口扩展样式为分层窗口
         SetWindowLong(hWnd, GWL_EXSTYLE, WS_EX_LAYERED);
 
-        // 定义颜色键（黑色为透明区域）
-        SetLayeredWindowAttributes(hWnd, 0x000000, 0, LWA_COLORKEY);
+        Camera.main.backgroundColor = new Color(0,1,32/255f);
+        // 定义颜色键（绿色RBG00FF20为透明区域）
+        SetLayeredWindowAttributes(hWnd, 0x20ff00, 0, LWA_COLORKEY);
 
         // 设置窗口置顶
         SetWindowPos(
