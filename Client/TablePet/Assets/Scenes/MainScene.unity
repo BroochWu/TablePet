@@ -119,6 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!4 &156712676 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7814532877435611015, guid: 2f30dabfa67486b44ae9581067c85b16, type: 3}
+  m_PrefabInstance: {fileID: 1749185860}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &497976013
 GameObject:
   m_ObjectHideFlags: 0
@@ -419,53 +424,29 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!1001 &6723755491545117778
+--- !u!1001 &1749185860
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 3548097365766951893}
     m_Modifications:
     - target: {fileID: 685310405438039554, guid: 2f30dabfa67486b44ae9581067c85b16, type: 3}
       propertyPath: m_Name
-      value: MainCharacter
+      value: LadyMaid
       objectReference: {fileID: 0}
-    - target: {fileID: 2700600340479824646, guid: 2f30dabfa67486b44ae9581067c85b16, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2700600340479824646, guid: 2f30dabfa67486b44ae9581067c85b16, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2700600340479824646, guid: 2f30dabfa67486b44ae9581067c85b16, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2700600340479824646, guid: 2f30dabfa67486b44ae9581067c85b16, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2700600340479824646, guid: 2f30dabfa67486b44ae9581067c85b16, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7375802392550842883, guid: 2f30dabfa67486b44ae9581067c85b16, type: 3}
+    - target: {fileID: 3365553439758683220, guid: 2f30dabfa67486b44ae9581067c85b16, type: 3}
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 519420031}
-    - target: {fileID: 7591372629191490995, guid: 2f30dabfa67486b44ae9581067c85b16, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: 91370f9c04dd04b4ca23ddc788945ada, type: 3}
     - target: {fileID: 7814532877435611015, guid: 2f30dabfa67486b44ae9581067c85b16, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7814532877435611015, guid: 2f30dabfa67486b44ae9581067c85b16, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.57
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7814532877435611015, guid: 2f30dabfa67486b44ae9581067c85b16, type: 3}
       propertyPath: m_LocalPosition.z
@@ -504,12 +485,44 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2f30dabfa67486b44ae9581067c85b16, type: 3}
+--- !u!4 &3548097365766951893
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6110581845016154704}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 156712676}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6110581845016154704
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3548097365766951893}
+  m_Layer: 0
+  m_Name: MainCharacter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 519420032}
   - {fileID: 497976015}
-  - {fileID: 6723755491545117778}
+  - {fileID: 3548097365766951893}
   - {fileID: 1382510046}
   - {fileID: 1366251613}

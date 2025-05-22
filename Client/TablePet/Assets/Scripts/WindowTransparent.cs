@@ -58,9 +58,10 @@ public class WindowTransparent : MonoBehaviour
         // 设置窗口扩展样式为分层窗口
         SetWindowLong(hWnd, GWL_EXSTYLE, WS_EX_LAYERED);
 
-        Camera.main.backgroundColor = new Color(0,1,32/255f);
+        // Camera.main.backgroundColor = new Color(0,1,32/255f);
+        Camera.main.backgroundColor = new Color(0,0,0);
         // 定义颜色键（绿色 RGB: #00FF20(BGR:20FF00为透明区域）
-        SetLayeredWindowAttributes(hWnd, 0x20ff00, 0, LWA_COLORKEY);
+        SetLayeredWindowAttributes(hWnd, 0x000000, 0, LWA_COLORKEY);
 
         // 设置窗口置顶
         SetWindowPos(
