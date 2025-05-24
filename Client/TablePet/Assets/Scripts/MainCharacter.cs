@@ -6,7 +6,7 @@ using UnityEngine;
 public class MainCharacter : MonoBehaviour
 {
     public Animator animator;
-    Camera mainCamera;
+    //Camera mainCamera;
     Coroutine randomIdle;
     [SerializeField] private int animIdleStatesCount = 4;//有几个待机动作
 
@@ -24,7 +24,7 @@ public class MainCharacter : MonoBehaviour
 
     void Awake()
     {
-        if (!mainCamera) mainCamera = GameObject.FindWithTag("MainCamera").gameObject.GetComponent<Camera>();
+       // if (!mainCamera) mainCamera = GameObject.FindWithTag("MainCamera").gameObject.GetComponent<Camera>();
         if (!animator)
         {
             animator = GetComponent<Animator>();
@@ -60,7 +60,7 @@ public class MainCharacter : MonoBehaviour
 
     void OnMouseDrag()
     {
-        followPos = mainCamera.ScreenToWorldPoint(Input.mousePosition) /*- offsetPos*/;
+        followPos = Camera.main.ScreenToWorldPoint(Input.mousePosition) /*- offsetPos*/;
 
         // Debug.Log($"{offsetPos},{Input.mousePosition},{followPos}");
         followPos.z = 0;

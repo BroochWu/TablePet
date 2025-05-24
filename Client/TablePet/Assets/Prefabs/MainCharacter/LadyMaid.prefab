@@ -732,8 +732,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3265046629513336471, guid: e8d42e6a0158ab14cadca1dc84c6e8b7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1112602884130350706}
   m_SourcePrefab: {fileID: 100100000, guid: e8d42e6a0158ab14cadca1dc84c6e8b7, type: 3}
+--- !u!1 &669406731000314446 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3265046629513336471, guid: e8d42e6a0158ab14cadca1dc84c6e8b7, type: 3}
+  m_PrefabInstance: {fileID: 2595748475303750873}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1112602884130350706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 669406731000314446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f73d28c5e3e468f4ead9ebd0ac07ef09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BlendMode: 1
+  _target: {fileID: 0}
+  Center: {fileID: 0}
+  Damping: 0.15
 --- !u!4 &8577486785755769900 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5984344599826104565, guid: e8d42e6a0158ab14cadca1dc84c6e8b7, type: 3}
