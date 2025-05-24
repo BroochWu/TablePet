@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 403ae2dd693bb1d4b924f6b8d206b053, type: 3}
+  m_Name: Kanari_Animation.fadeMotionList
+  m_EditorClassIdentifier: 
+  MotionInstanceIds: ce3affffb63affff2e27ffff6e27ffff1e27ffff7e27ffff5e27ffff0e27ffff4e27ffff3e27ffff
+  CubismFadeMotionObjects:
+  - {fileID: 11400000, guid: 285f7bb015032994c9e286bd0834f528, type: 2}
+  - {fileID: 11400000, guid: 650f10459e24a4943a250acbb74748fd, type: 2}
+  - {fileID: 11400000, guid: 7cdb18c1bf136c64b863aa0f1592bca3, type: 2}
+  - {fileID: 11400000, guid: bb35b4809c0e48245b87e6acd1014574, type: 2}
+  - {fileID: 11400000, guid: 6034ea2cc5f0e384eacd5093fad6f0c9, type: 2}
+  - {fileID: 11400000, guid: eb098d0b7cd28664e967eb4ce30ba3e3, type: 2}
+  - {fileID: 11400000, guid: 88434a674a9b6f44894ccc2d7cd7cc39, type: 2}
+  - {fileID: 11400000, guid: e823806f9968b9d4a82e988f84fd73a8, type: 2}
+  - {fileID: 11400000, guid: e354242f9fae63040a847dab5b6de331, type: 2}
+  - {fileID: 11400000, guid: 5b4b14a2e53c0b044b4a76b56c1f95de, type: 2}
