@@ -17,6 +17,8 @@ namespace Live2D.Cubism.Samples.OriginalWorkflow.Demo
         /// Get mouse coordinates while dragging.
         /// </summary>
         /// <returns>Mouse coordinates.</returns>
+        /// 
+
         public Vector3 GetPosition()
         {
             if (!Input.GetMouseButton(0))
