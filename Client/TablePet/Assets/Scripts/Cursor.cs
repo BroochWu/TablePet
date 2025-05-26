@@ -19,16 +19,34 @@ using UnityEngine;
 
 public class CubismLookTarget : MonoBehaviour, ICubismLookTarget
 {
+    public bool canEyesTrack = true;//如果不可眼动
 
+    void Start()
+    {
+        canEyesTrack = true;
+    }
+
+    void Update()
+    {
+        Debug.Log($"canEyesTrack:{canEyesTrack}");
+    }
 
     public Vector3 GetPosition()
     {
-        var targetPosition = Input.mousePosition;
+        if (/*canEyesTrack*/ !Input.GetMouseButton(0) && canEyesTrack)
+        {
 
-        targetPosition = Camera.main.ScreenToWorldPoint(targetPosition);
-        transform.position = targetPosition;
+            var targetPosition = Input.mousePosition;
 
-        return targetPosition;
+            targetPosition = Camera.main.ScreenToWorldPoint(targetPosition);
+            transform.position = targetPosition;
+
+            return targetPosition;
+        }
+        else
+        {
+            return Vector3.zero;
+        }
     }
 
     // void Update()

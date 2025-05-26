@@ -1,19 +1,32 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using Live2D.Cubism.Framework.LookAt;
 using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class MainCharacter : MonoBehaviour
 {
     public Animator animator;
-    //Camera mainCamera;
-    Coroutine randomIdle;
+
+    CubismLookTarget lookTarget;
+    Coroutine randomIdle;//协程 - 随机idle
+    Coroutine checkCanEyesTrack;//协程 - 检测是否可以眼动
+
+
+
+
+    [Header("=======以下内容为私有的不可修改======")]
+
     [SerializeField] private int animIdleStatesCount = 4;//有几个待机动作
-
-
-    const int GRAVITY_SCALE = 3;//重力加速度
-    const int IDLE_CHANGE_WAIT_MIN = 20;//随机idle等待最小值
-    const int IDLE_CHANGE_WAIT_MAX = 30;//随机idle等待最大值
+    [SerializeField] const int GRAVITY_SCALE = 3;//重力加速度
+    [SerializeField] const int IDLE_CHANGE_WAIT_MIN = 20;//默认随机idle等待最小值
+    [SerializeField] const int IDLE_CHANGE_WAIT_MAX = 30;//默认随机idle等待最大值
+    [SerializeField] const int CANNOT_EYES_TRACK_MIN = 10;//默认眼动封锁等待最小值
+    [SerializeField] const int CANNOT_EYES_TRACK_MAX = 20;//默认眼动封锁等待最大值
+    [SerializeField] const int EYES_TRACK_BLOCK_TIME_MIN = 3;//默认眼动封锁持续最小值
+    [SerializeField] const int EYES_TRACK_BLOCK_TIME_MAX = 7;//默认眼动封锁持续最大值
 
 
 
@@ -24,16 +37,24 @@ public class MainCharacter : MonoBehaviour
 
     void Awake()
     {
-       // if (!mainCamera) mainCamera = GameObject.FindWithTag("MainCamera").gameObject.GetComponent<Camera>();
+        // if (!mainCamera) mainCamera = GameObject.FindWithTag("MainCamera").gameObject.GetComponent<Camera>();
         if (!animator)
         {
-            animator = GetComponent<Animator>();
+            animator = GetComponentInChildren<Animator>();
         }
         foreach (var i in animator.parameters)
         {
             if (i.type == AnimatorControllerParameterType.Trigger)
                 animator.ResetTrigger(i.name);
         }
+
+
+        if (!lookTarget)
+        {
+            lookTarget = GetComponentInChildren<CubismLookController>().Target.GetComponent<CubismLookTarget>();
+        }
+
+
         //之后应该播放开场动画
         //animator.Play("idle");
     }
@@ -41,7 +62,14 @@ public class MainCharacter : MonoBehaviour
     void Start()
     {
         transform.GetComponent<Rigidbody2D>().gravityScale = GRAVITY_SCALE;
+
         randomIdle = StartCoroutine(CharacterIdle());
+
+        checkCanEyesTrack = StartCoroutine(CheckCanEyesTrack(
+            CANNOT_EYES_TRACK_MIN,
+            CANNOT_EYES_TRACK_MAX,
+            EYES_TRACK_BLOCK_TIME_MIN,
+            EYES_TRACK_BLOCK_TIME_MAX));
     }
 
     // void OnMouseDown()
@@ -88,6 +116,10 @@ public class MainCharacter : MonoBehaviour
 
     }
 
+    /// <summary>
+    /// 检测每隔几秒播随机idle
+    /// </summary>
+    /// <returns></returns>
     IEnumerator CharacterIdle()
     {
         while (!Input.anyKey)
@@ -101,6 +133,32 @@ public class MainCharacter : MonoBehaviour
             yield return null;
         }
     }
+
+    /// <summary>
+    /// 检测每隔A-B秒，眼动将不跟踪C-D秒
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator CheckCanEyesTrack(int wait_min, int wait_max, int block_min, int block_max)
+    {
+        while (true)
+        {
+            //等待随机时间后给他锁了
+            int random = UnityEngine.Random.Range(wait_min, wait_max);
+            var wait = new WaitForSeconds(random);
+            yield return wait;
+            lookTarget.canEyesTrack = false;
+            //将target目标的可眼动变为false
+
+            //锁多久
+            int random2 = UnityEngine.Random.Range(block_min, block_max);
+            var wait2 = new WaitForSeconds(random2);
+            yield return wait2;
+            lookTarget.canEyesTrack = true;
+            //将target目标的可眼动变为true
+
+        }
+    }
+
 
     void CheckTheIdleAnimationClip(int a)
     {

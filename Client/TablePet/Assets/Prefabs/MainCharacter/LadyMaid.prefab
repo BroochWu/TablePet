@@ -754,7 +754,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f73d28c5e3e468f4ead9ebd0ac07ef09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BlendMode: 1
+  BlendMode: 0
   _target: {fileID: 0}
   Center: {fileID: 0}
   Damping: 0.15
