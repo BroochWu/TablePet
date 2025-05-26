@@ -23,10 +23,6 @@ public class CubismLookTarget : MonoBehaviour, ICubismLookTarget
         canEyesTrack = true;
     }
 
-    void Update()
-    {
-        Debug.Log($"canEyesTrack:{canEyesTrack}");
-    }
 
     public Vector3 GetPosition()
     {
@@ -45,7 +41,6 @@ public class CubismLookTarget : MonoBehaviour, ICubismLookTarget
 
         else
         {
-            Debug.Log($"else");
             if (elapsedTime <= DURATION_TIME)
             {
                 targetPos = Vector3.Slerp(targetPos, transform.position, CHANGE_CAN_EYES_TRACK_LERP_FREQ);
