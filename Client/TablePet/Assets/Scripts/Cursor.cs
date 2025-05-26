@@ -5,7 +5,7 @@ public class CubismLookTarget : MonoBehaviour, ICubismLookTarget
 {
     bool canEyesTrack { get; set; }//如果不可眼动
     float elapsedTime = 0;//当前缓动眼动持续时间
-    float durationTime = 1;//当前缓动眼动目标时间，将在X秒后直接赋值
+    const int DURATION_TIME = 1;//当前缓动眼动目标时间，将在X秒后直接赋值
 
     Vector3 targetPos;
 
@@ -23,7 +23,7 @@ public class CubismLookTarget : MonoBehaviour, ICubismLookTarget
     {
         if (!Input.GetMouseButton(0) && canEyesTrack)
         {
-            if (elapsedTime <= durationTime)
+            if (elapsedTime <= DURATION_TIME)
             {
                 elapsedTime += Time.deltaTime;
                 targetPos = Vector3.Slerp(targetPos, Camera.main.ScreenToWorldPoint(Input.mousePosition), 0.02f);
@@ -37,7 +37,7 @@ public class CubismLookTarget : MonoBehaviour, ICubismLookTarget
         else
         {
             Debug.Log($"else");
-            if (elapsedTime <= durationTime)
+            if (elapsedTime <= DURATION_TIME)
             {
                 targetPos = Vector3.Slerp(targetPos, transform.position, 0.02f);
             }
@@ -52,7 +52,7 @@ public class CubismLookTarget : MonoBehaviour, ICubismLookTarget
     /// <summary>
     /// 仅使用此方法更改可眼动状态
     /// </summary>
-    /// <param name="a"></param>
+    /// <param name="a">要改为true还是false</param>
     public void ChangeCanEyesTrack(bool a)
     {
         canEyesTrack = a;
