@@ -32,8 +32,8 @@ public class MainCharacter : MonoBehaviour
 
     float lerpValue = 0.02f;
 
-    Vector3 followPos;//跟随的新位置
-                      // Vector3 offsetPos;//相对于按下时鼠标的位置
+    Vector3 onDragFollowPos;//拖动时跟随的新位置
+                            // Vector3 offsetPos;//相对于按下时鼠标的位置
 
     void Awake()
     {
@@ -67,6 +67,11 @@ public class MainCharacter : MonoBehaviour
 
     }
 
+    void Update()
+    {
+        Debug.Log(checkCanEyesTrack);
+    }
+
     // void OnMouseDown()
     // {
     //     //应该是托哪拽哪，而不是把物体中心直接赋值
@@ -77,25 +82,25 @@ public class MainCharacter : MonoBehaviour
 
     void OnMouseDown()
     {
-        StopCoroutine(randomIdle);
-        StopCoroutine(checkCanEyesTrack);
+        if (randomIdle != null) StopCoroutine(randomIdle);
+        if (checkCanEyesTrack != null) StopCoroutine(checkCanEyesTrack);
         animator.Play("idle");
     }
 
     void OnMouseDrag()
     {
-        followPos = Camera.main.ScreenToWorldPoint(Input.mousePosition) /*- offsetPos*/;
+        onDragFollowPos = Camera.main.ScreenToWorldPoint(Input.mousePosition) /*- offsetPos*/;
 
         // Debug.Log($"{offsetPos},{Input.mousePosition},{followPos}");
-        followPos.z = 0;
+        onDragFollowPos.z = 0;
         if (lerpValue < 0.1f)
         {
             lerpValue += 0.02f;
-            transform.position = math.lerp(transform.position, followPos, lerpValue);
+            transform.position = math.lerp(transform.position, onDragFollowPos, lerpValue);
         }
         else
         {
-            transform.position = followPos;
+            transform.position = onDragFollowPos;
         }
         transform.GetComponent<Rigidbody2D>().gravityScale = 0;
         transform.GetComponent<BoxCollider2D>().enabled = false;
@@ -115,8 +120,8 @@ public class MainCharacter : MonoBehaviour
     /// </summary>
     void ResetCoroutine()
     {
-        if (randomIdle != null) randomIdle = StartCoroutine(CharacterIdle());
-        if (checkCanEyesTrack != null) checkCanEyesTrack = StartCoroutine(CheckCanEyesTrack(
+        randomIdle = StartCoroutine(CharacterIdle());
+        checkCanEyesTrack = StartCoroutine(CheckCanEyesTrack(
             CANNOT_EYES_TRACK_MIN,
             CANNOT_EYES_TRACK_MAX,
             EYES_TRACK_BLOCK_TIME_MIN,
@@ -150,20 +155,20 @@ public class MainCharacter : MonoBehaviour
     {
         while (true)
         {
-
-            lookTarget.canEyesTrack = true;
+            Debug.Log("is CheckCanEyesTrack");
+            lookTarget.ChangeCanEyesTrack(true);
             //等待随机时间后给他锁了
             int random = UnityEngine.Random.Range(wait_min, wait_max);
             var wait = new WaitForSeconds(random);
             yield return wait;
-            lookTarget.canEyesTrack = false;
+            lookTarget.ChangeCanEyesTrack(false);
             //将target目标的可眼动变为false
 
             //锁多久
             int random2 = UnityEngine.Random.Range(block_min, block_max);
             var wait2 = new WaitForSeconds(random2);
             yield return wait2;
-            lookTarget.canEyesTrack = true;
+            lookTarget.ChangeCanEyesTrack(true);
             //将target目标的可眼动变为true
 
         }

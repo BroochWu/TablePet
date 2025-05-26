@@ -1,25 +1,13 @@
-// using UnityEngine;
-
-// public class Cursor : MonoBehaviour
-// {
-//     Camera camera;
-//     void Awake()
-//     {
-//         if (!camera) camera = GameObject.FindWithTag("MainCamera").gameObject.GetComponent<Camera>();
-//     }
-//     void Update()
-//     {
-//         transform.position = camera.ScreenToWorldPoint(Input.mousePosition);
-//         Debug.Log(transform.position);
-//     }
-// }
-
 using Live2D.Cubism.Framework.LookAt;
 using UnityEngine;
 
 public class CubismLookTarget : MonoBehaviour, ICubismLookTarget
 {
-    public bool canEyesTrack = true;//如果不可眼动
+    bool canEyesTrack { get; set; }//如果不可眼动
+    float elapsedTime = 0;//当前缓动眼动持续时间
+    float durationTime = 1;//当前缓动眼动目标时间，将在X秒后直接赋值
+
+    Vector3 targetPos;
 
     void Start()
     {
@@ -33,19 +21,45 @@ public class CubismLookTarget : MonoBehaviour, ICubismLookTarget
 
     public Vector3 GetPosition()
     {
-        if (/*canEyesTrack*/ !Input.GetMouseButton(0) && canEyesTrack)
+        if (!Input.GetMouseButton(0) && canEyesTrack)
         {
-
-            return Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            // transform.position = targetPosition;
-
+            if (elapsedTime <= durationTime)
+            {
+                elapsedTime += Time.deltaTime;
+                targetPos = Vector3.Slerp(targetPos, Camera.main.ScreenToWorldPoint(Input.mousePosition), 0.02f);
+            }
+            else
+            {
+                targetPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            }
         }
+
         else
         {
             Debug.Log($"else");
-            return this.transform.position;
+            if (elapsedTime <= durationTime)
+            {
+                targetPos = Vector3.Slerp(targetPos, transform.position, 0.02f);
+            }
+            else
+            {
+                targetPos = transform.position;
+            }
         }
+        return targetPos;
     }
+
+    /// <summary>
+    /// 仅使用此方法更改可眼动状态
+    /// </summary>
+    /// <param name="a"></param>
+    public void ChangeCanEyesTrack(bool a)
+    {
+        canEyesTrack = a;
+        elapsedTime = 0;
+    }
+
+
     public bool IsActive()
     {
         return true;
