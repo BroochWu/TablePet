@@ -63,13 +63,8 @@ public class MainCharacter : MonoBehaviour
     {
         transform.GetComponent<Rigidbody2D>().gravityScale = GRAVITY_SCALE;
 
-        randomIdle = StartCoroutine(CharacterIdle());
+        ResetCoroutine();
 
-        checkCanEyesTrack = StartCoroutine(CheckCanEyesTrack(
-            CANNOT_EYES_TRACK_MIN,
-            CANNOT_EYES_TRACK_MAX,
-            EYES_TRACK_BLOCK_TIME_MIN,
-            EYES_TRACK_BLOCK_TIME_MAX));
     }
 
     // void OnMouseDown()
@@ -83,6 +78,7 @@ public class MainCharacter : MonoBehaviour
     void OnMouseDown()
     {
         StopCoroutine(randomIdle);
+        StopCoroutine(checkCanEyesTrack);
         animator.Play("idle");
     }
 
@@ -111,7 +107,20 @@ public class MainCharacter : MonoBehaviour
         transform.GetComponent<BoxCollider2D>().enabled = true;
         lerpValue = 0.02f;
 
-        randomIdle = StartCoroutine(CharacterIdle());
+        ResetCoroutine();
+    }
+
+    /// <summary>
+    /// 重启协程
+    /// </summary>
+    void ResetCoroutine()
+    {
+        if (randomIdle != null) randomIdle = StartCoroutine(CharacterIdle());
+        if (checkCanEyesTrack != null) checkCanEyesTrack = StartCoroutine(CheckCanEyesTrack(
+            CANNOT_EYES_TRACK_MIN,
+            CANNOT_EYES_TRACK_MAX,
+            EYES_TRACK_BLOCK_TIME_MIN,
+            EYES_TRACK_BLOCK_TIME_MAX));
 
     }
 
@@ -141,6 +150,8 @@ public class MainCharacter : MonoBehaviour
     {
         while (true)
         {
+
+            lookTarget.canEyesTrack = true;
             //等待随机时间后给他锁了
             int random = UnityEngine.Random.Range(wait_min, wait_max);
             var wait = new WaitForSeconds(random);
