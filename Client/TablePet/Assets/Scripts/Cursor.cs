@@ -13,6 +13,7 @@ public class CubismLookTarget : MonoBehaviour, ICubismLookTarget
 
 
     Vector3 targetPos;
+    Camera mainCam;
 
 
 
@@ -21,6 +22,15 @@ public class CubismLookTarget : MonoBehaviour, ICubismLookTarget
     void Start()
     {
         canEyesTrack = true;
+        mainCam = Camera.main;
+#if !UNITY_EDITOR
+        GetComponent<SpriteRenderer>().enabled = false;
+#endif
+    }
+
+    void Update()
+    {
+        Debug.Log($"elapsedTime:{elapsedTime}");
     }
 
 
@@ -31,11 +41,11 @@ public class CubismLookTarget : MonoBehaviour, ICubismLookTarget
             if (elapsedTime <= DURATION_TIME)
             {
                 elapsedTime += Time.deltaTime;
-                targetPos = Vector3.Slerp(targetPos, Camera.main.ScreenToWorldPoint(Input.mousePosition), CHANGE_CAN_EYES_TRACK_LERP_FREQ);
+                targetPos = Vector3.Lerp(targetPos, mainCam.ScreenToWorldPoint(Input.mousePosition), CHANGE_CAN_EYES_TRACK_LERP_FREQ);
             }
             else
             {
-                targetPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+                targetPos = mainCam.ScreenToWorldPoint(Input.mousePosition);
             }
         }
 
@@ -43,13 +53,15 @@ public class CubismLookTarget : MonoBehaviour, ICubismLookTarget
         {
             if (elapsedTime <= DURATION_TIME)
             {
-                targetPos = Vector3.Slerp(targetPos, transform.position, CHANGE_CAN_EYES_TRACK_LERP_FREQ);
+                elapsedTime += Time.deltaTime;
+                targetPos = Vector3.Lerp(targetPos, transform.parent.position, CHANGE_CAN_EYES_TRACK_LERP_FREQ);
             }
             else
             {
-                targetPos = transform.position;
+                targetPos = transform.parent.position;
             }
         }
+        transform.position = targetPos;
         return targetPos;
     }
 
