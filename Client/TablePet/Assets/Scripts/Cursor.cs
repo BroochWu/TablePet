@@ -36,24 +36,16 @@ public class CubismLookTarget : MonoBehaviour, ICubismLookTarget
         if (/*canEyesTrack*/ !Input.GetMouseButton(0) && canEyesTrack)
         {
 
-            var targetPosition = Input.mousePosition;
+            return Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            // transform.position = targetPosition;
 
-            targetPosition = Camera.main.ScreenToWorldPoint(targetPosition);
-            transform.position = targetPosition;
-
-            return targetPosition;
         }
         else
         {
-            return Vector3.zero;
+            Debug.Log($"else");
+            return this.transform.position;
         }
     }
-
-    // void Update()
-    // {
-    //     transform.position = Input.mousePosition;
-    // }
-
     public bool IsActive()
     {
         return true;
