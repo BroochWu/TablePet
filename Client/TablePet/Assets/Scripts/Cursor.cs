@@ -4,10 +4,19 @@ using UnityEngine;
 public class CubismLookTarget : MonoBehaviour, ICubismLookTarget
 {
     bool canEyesTrack { get; set; }//如果不可眼动
+
+
     float elapsedTime = 0;//当前缓动眼动持续时间
     const int DURATION_TIME = 1;//当前缓动眼动目标时间，将在X秒后直接赋值
+    const float CHANGE_CAN_EYES_TRACK_LERP_FREQ = 0.05f;//切换眼动状态时，刚开始时的SLERP速率
+
+
 
     Vector3 targetPos;
+
+
+
+
 
     void Start()
     {
@@ -26,7 +35,7 @@ public class CubismLookTarget : MonoBehaviour, ICubismLookTarget
             if (elapsedTime <= DURATION_TIME)
             {
                 elapsedTime += Time.deltaTime;
-                targetPos = Vector3.Slerp(targetPos, Camera.main.ScreenToWorldPoint(Input.mousePosition), 0.02f);
+                targetPos = Vector3.Slerp(targetPos, Camera.main.ScreenToWorldPoint(Input.mousePosition), CHANGE_CAN_EYES_TRACK_LERP_FREQ);
             }
             else
             {
@@ -39,7 +48,7 @@ public class CubismLookTarget : MonoBehaviour, ICubismLookTarget
             Debug.Log($"else");
             if (elapsedTime <= DURATION_TIME)
             {
-                targetPos = Vector3.Slerp(targetPos, transform.position, 0.02f);
+                targetPos = Vector3.Slerp(targetPos, transform.position, CHANGE_CAN_EYES_TRACK_LERP_FREQ);
             }
             else
             {

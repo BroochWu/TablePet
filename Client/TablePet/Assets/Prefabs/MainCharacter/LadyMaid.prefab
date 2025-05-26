@@ -287,7 +287,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 385329a0e43ce2d42b74681fa66afe26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  canEyesTrack: 0
 --- !u!212 &1174960212238735945
 SpriteRenderer:
   m_ObjectHideFlags: 0
