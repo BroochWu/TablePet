@@ -9,7 +9,12 @@ using UnityEngine;
 public class MainCharacter : MonoBehaviour
 {
     public Animator animator;
+    Camera mainCam;
 
+
+    float boundX;
+    float boundY;
+    const float PADDING = 0.3f;
     CubismLookTarget lookTarget;
     Coroutine randomIdle;//协程 - 随机idle
     Coroutine checkCanEyesTrack;//协程 - 检测是否可以眼动
@@ -37,7 +42,7 @@ public class MainCharacter : MonoBehaviour
 
     void Awake()
     {
-        // if (!mainCamera) mainCamera = GameObject.FindWithTag("MainCamera").gameObject.GetComponent<Camera>();
+        mainCam = Camera.main;
         if (!animator)
         {
             animator = GetComponentInChildren<Animator>();
@@ -62,22 +67,16 @@ public class MainCharacter : MonoBehaviour
     void Start()
     {
         transform.GetComponent<Rigidbody2D>().gravityScale = GRAVITY_SCALE;
+        boundX = mainCam.ViewportToWorldPoint(new Vector2(1, 1)).x;
+        boundY = mainCam.ViewportToWorldPoint(new Vector2(1, 1)).y;
 
         ResetCoroutine();
 
     }
-
-    void Update()
-    {
-        Debug.Log(checkCanEyesTrack);
-    }
-
-    // void OnMouseDown()
+    // void Update()
     // {
-    //     //应该是托哪拽哪，而不是把物体中心直接赋值
-    //     var nowMouse = mainCamera.ScreenToWorldPoint(Input.mousePosition);
-    //     var nowRole = transform.position;
-    //     offsetPos = nowMouse - nowRole;
+    //     Debug.Log(mainCam.ViewportToWorldPoint(new Vector2(0, 0)));
+    //     Debug.Log(mainCam.ViewportToWorldPoint(new Vector2(1, 1)));
     // }
 
     void OnMouseDown()
@@ -89,19 +88,21 @@ public class MainCharacter : MonoBehaviour
 
     void OnMouseDrag()
     {
-        onDragFollowPos = Camera.main.ScreenToWorldPoint(Input.mousePosition) /*- offsetPos*/;
+        onDragFollowPos = mainCam.ScreenToWorldPoint(Input.mousePosition);
 
-        // Debug.Log($"{offsetPos},{Input.mousePosition},{followPos}");
         onDragFollowPos.z = 0;
         if (lerpValue < 0.1f)
         {
             lerpValue += 0.02f;
-            transform.position = math.lerp(transform.position, onDragFollowPos, lerpValue);
+            onDragFollowPos = math.lerp(transform.position, onDragFollowPos, lerpValue);
         }
-        else
-        {
-            transform.position = onDragFollowPos;
-        }
+
+        Debug.Log(onDragFollowPos);
+        onDragFollowPos.x = Mathf.Clamp(onDragFollowPos.x, -boundX + PADDING, boundX - PADDING);
+        onDragFollowPos.y = Mathf.Clamp(onDragFollowPos.y, -boundY + PADDING, boundY - PADDING);
+
+        transform.position = onDragFollowPos;
+
         transform.GetComponent<Rigidbody2D>().gravityScale = 0;
         transform.GetComponent<BoxCollider2D>().enabled = false;
     }
@@ -155,7 +156,6 @@ public class MainCharacter : MonoBehaviour
     {
         while (true)
         {
-            Debug.Log("is CheckCanEyesTrack");
             lookTarget.ChangeCanEyesTrack(true);
             //等待随机时间后给他锁了
             int random = UnityEngine.Random.Range(wait_min, wait_max);
@@ -195,7 +195,6 @@ public class MainCharacter : MonoBehaviour
                 animator.Play("idle");
                 break;
         }
-        Debug.Log("A:" + a);
         return;
     }
 }
