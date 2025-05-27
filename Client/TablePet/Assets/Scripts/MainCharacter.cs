@@ -1,6 +1,4 @@
-using System;
 using System.Collections;
-using System.Collections.Generic;
 using Live2D.Cubism.Framework.LookAt;
 using Unity.Mathematics;
 using Unity.VisualScripting;
@@ -24,7 +22,7 @@ public class MainCharacter : MonoBehaviour
 
     [Header("=======以下内容为私有的不可修改======")]
 
-    [SerializeField] private int animIdleStatesCount = 4;//有几个待机动作
+    [SerializeField] private int animIdleStatesCount;//有几个待机动作
     [SerializeField] const int GRAVITY_SCALE = 3;//重力加速度
     [SerializeField] const int IDLE_CHANGE_WAIT_MIN = 20;//默认随机idle等待最小值
     [SerializeField] const int IDLE_CHANGE_WAIT_MAX = 30;//默认随机idle等待最大值
@@ -71,6 +69,11 @@ public class MainCharacter : MonoBehaviour
         transform.GetComponent<Rigidbody2D>().gravityScale = GRAVITY_SCALE;
         boundX = mainCam.ViewportToWorldPoint(new Vector2(1, 1)).x;
         boundY = mainCam.ViewportToWorldPoint(new Vector2(1, 1)).y;
+
+
+        animIdleStatesCount = cfg.Tables.tb.GlobalParam.Get("maincharacter_idle_count").IntValue;
+
+        Debug.Log(animIdleStatesCount);
 
         ResetCoroutine();
 

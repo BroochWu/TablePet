@@ -28,10 +28,10 @@ public class CubismLookTarget : MonoBehaviour, ICubismLookTarget
 #endif
     }
 
-    void Update()
-    {
-        Debug.Log($"elapsedTime:{elapsedTime}");
-    }
+    // void Update()
+    // {
+    //     Debug.Log($"elapsedTime:{elapsedTime}");
+    // }
 
 
     public Vector3 GetPosition()
