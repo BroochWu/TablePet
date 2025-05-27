@@ -61,6 +61,7 @@ public class CubismLookTarget : MonoBehaviour, ICubismLookTarget
                 targetPos = transform.parent.position;
             }
         }
+        targetPos.z = 0;
         transform.position = targetPos;
         return targetPos;
     }

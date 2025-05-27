@@ -28,10 +28,10 @@ public class MainCharacter : MonoBehaviour
     [SerializeField] const int GRAVITY_SCALE = 3;//重力加速度
     [SerializeField] const int IDLE_CHANGE_WAIT_MIN = 20;//默认随机idle等待最小值
     [SerializeField] const int IDLE_CHANGE_WAIT_MAX = 30;//默认随机idle等待最大值
-    [SerializeField] const int CANNOT_EYES_TRACK_MIN = 7;//默认眼动封锁等待最小值
-    [SerializeField] const int CANNOT_EYES_TRACK_MAX = 10;//默认眼动封锁等待最大值
-    // [SerializeField] const int CANNOT_EYES_TRACK_MIN = 10;//默认眼动封锁等待最小值
-    // [SerializeField] const int CANNOT_EYES_TRACK_MAX = 30;//默认眼动封锁等待最大值
+    // [SerializeField] const int CANNOT_EYES_TRACK_MIN = 7;//默认眼动封锁等待最小值
+    // [SerializeField] const int CANNOT_EYES_TRACK_MAX = 10;//默认眼动封锁等待最大值
+    [SerializeField] const int CANNOT_EYES_TRACK_MIN = 10;//默认眼动封锁等待最小值
+    [SerializeField] const int CANNOT_EYES_TRACK_MAX = 30;//默认眼动封锁等待最大值
     [SerializeField] const int EYES_TRACK_BLOCK_TIME_MIN = 3;//默认眼动封锁持续最小值
     [SerializeField] const int EYES_TRACK_BLOCK_TIME_MAX = 7;//默认眼动封锁持续最大值
 
