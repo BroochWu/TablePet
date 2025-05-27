@@ -1,4 +1,5 @@
 using System.Collections;
+using cfg;
 using Live2D.Cubism.Framework.LookAt;
 using Unity.Mathematics;
 using Unity.VisualScripting;
@@ -36,6 +37,8 @@ public class MainCharacter : MonoBehaviour
 
 
     float lerpValue = 0.02f;
+    Vector2 oldVelocity;
+    Vector2 deltaVelocity;
 
     Vector3 onDragFollowPos;//拖动时跟随的新位置
                             // Vector3 offsetPos;//相对于按下时鼠标的位置
@@ -73,7 +76,7 @@ public class MainCharacter : MonoBehaviour
 
         animIdleStatesCount = cfg.Tables.tb.GlobalParam.Get("maincharacter_idle_count").IntValue;
 
-        Debug.Log(animIdleStatesCount);
+        //Debug.Log(animIdleStatesCount);
 
         ResetCoroutine();
 
@@ -89,6 +92,7 @@ public class MainCharacter : MonoBehaviour
         if (randomIdle != null) StopCoroutine(randomIdle);
         if (checkCanEyesTrack != null) StopCoroutine(checkCanEyesTrack);
         animator.Play("idle");
+        oldVelocity = transform.position;
     }
 
     void OnMouseDrag()
@@ -106,10 +110,13 @@ public class MainCharacter : MonoBehaviour
         onDragFollowPos.x = Mathf.Clamp(onDragFollowPos.x, -boundX + PADDING, boundX - PADDING);
         onDragFollowPos.y = Mathf.Clamp(onDragFollowPos.y, -boundY + PADDING, boundY - PADDING);
 
+        oldVelocity = transform.position;
         transform.position = onDragFollowPos;
+        deltaVelocity = ((Vector2)transform.position - oldVelocity) == Vector2.zero ? deltaVelocity : ((Vector2)transform.position - oldVelocity);
 
         transform.GetComponent<Rigidbody2D>().gravityScale = 0;
         transform.GetComponent<BoxCollider2D>().enabled = false;
+
     }
 
     void OnMouseUp()
@@ -117,6 +124,11 @@ public class MainCharacter : MonoBehaviour
         transform.GetComponent<Rigidbody2D>().gravityScale = GRAVITY_SCALE;
         transform.GetComponent<BoxCollider2D>().enabled = true;
         lerpValue = 0.02f;
+
+        // GetComponent<Rigidbody2D>().velocityX = 3;
+        GetComponent<Rigidbody2D>().AddForce(deltaVelocity * 8, ForceMode2D.Impulse);
+
+        // Debug.Log($"now {transform.position}  old {oldVelocity}");
 
         ResetCoroutine();
     }
