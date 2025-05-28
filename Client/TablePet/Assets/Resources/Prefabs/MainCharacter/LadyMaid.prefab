@@ -135,6 +135,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f90ebfc4864a6944082fc18b96a1684d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  obj: {fileID: 0}
   animator: {fileID: 0}
   animIdleStatesCount: 4
 --- !u!61 &8063978956749108086

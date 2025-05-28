@@ -7,12 +7,15 @@ using UnityEngine;
 
 public class MainCharacter : MonoBehaviour
 {
+    public GameObject obj;
     public Animator animator;
     Camera mainCam;
 
 
     float boundX;
     float boundY;
+    float pivotX;
+    float pivotY;
     const float PADDING = 0.3f;
     CubismLookTarget lookTarget;
     Coroutine randomIdle;//协程 - 随机idle
@@ -80,6 +83,36 @@ public class MainCharacter : MonoBehaviour
 
         ResetCoroutine();
 
+    }
+
+    void Update()
+    {
+        if (Input.GetMouseButtonUp(1))
+        {
+            obj.transform.position = Input.mousePosition;
+            //需要根据基于屏幕中心点的位置来改变其pivot
+            if (mainCam.ScreenToViewportPoint(Input.mousePosition).x <= 0.5)
+            {
+                pivotX = 0;
+            }
+            else
+            {
+                pivotX = 1;
+            }
+            if (mainCam.ScreenToViewportPoint(Input.mousePosition).y <= 0.5)
+            {
+                pivotY = 0;
+            }
+            else
+            {
+                pivotY = 1;
+            }
+
+            obj.GetComponent<RectTransform>().pivot = new Vector2(pivotX, pivotY);
+            Debug.Log(mainCam.ScreenToViewportPoint(Input.mousePosition));
+
+
+        }
     }
     // void Update()
     // {
