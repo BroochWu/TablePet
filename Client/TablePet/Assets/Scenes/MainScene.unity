@@ -17082,10 +17082,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: LadyMaid
       objectReference: {fileID: 0}
-    - target: {fileID: 685310405438039554, guid: 2f30dabfa67486b44ae9581067c85b16, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
     - target: {fileID: 691222107420745004, guid: 2f30dabfa67486b44ae9581067c85b16, type: 3}
       propertyPath: m_Layer
       value: 6
