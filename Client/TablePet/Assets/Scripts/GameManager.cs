@@ -1,21 +1,21 @@
-using System.IO;
-using SimpleJSON;
+using UnityEngine;
 
-
-// public class GameManager : MonoBehaviour
-// {
-//     public static cfg.Tables tables;
-//     void Awake()
-//     {
-//         string gameConfDir = "Assets/Output/Json"; // 替换为gen.bat中outputDataDir指向的目录
-//         tables = new cfg.Tables(file => JSON.Parse(File.ReadAllText($"{gameConfDir}/{file}.json")));
-//     }
-// }
-namespace cfg
+public class GameManager : MonoBehaviour
 {
-    public partial class Tables
-    {
-        public static Tables tb = new cfg.Tables(file => JSON.Parse(File.ReadAllText($"Assets/Output/Json/{file}.json")));
+    //单例
+    public static GameManager Instance;
 
+    void Awake()
+    {
+        if (Instance != null)
+        {
+            Destroy(gameObject); // 如果已经有了，销毁自己
+        }
+        else
+        {
+            Instance = this;     // 否则，自己成为唯一实例
+            DontDestroyOnLoad(gameObject); // 跨场景不销毁
+        }
     }
+
 }
