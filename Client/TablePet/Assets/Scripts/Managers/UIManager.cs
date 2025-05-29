@@ -41,6 +41,24 @@ public class UIManager : MonoBehaviour
 
     }
 
+    /// <summary>
+    /// 检测应用程序的聚焦状态
+    /// </summary>
+    /// <param name="hasFocus"></param>
+    void OnApplicationFocus(bool hasFocus)
+    {
+        if (!hasFocus)
+        {
+            ShowUI("MenuView", false);
+        }
+    }
+
+
+
+
+
+
+
     //加载UI
     public void ShowUI(string name, bool isshow)
     {

@@ -16,8 +16,8 @@ public class MainCharacter : MonoBehaviour
 
     float boundX;
     float boundY;
-    // float pivotX;
-    // float pivotY;
+    bool canMove;
+
     const float PADDING = 0.3f;
     CubismLookTarget lookTarget;
     Coroutine randomIdle;//协程 - 随机idle
@@ -103,13 +103,6 @@ public class MainCharacter : MonoBehaviour
             UIManager.Instance.ShowUI("MenuView", true);
         }
     }
-    void OnApplicationFocus(bool hasFocus)
-    {
-        if (!hasFocus)
-        {
-            UIManager.Instance.ShowUI("MenuView", false);
-        }
-    }
 
     // public void OnPointerClick(PointerEventData eventData)
     // {
@@ -141,48 +134,74 @@ public class MainCharacter : MonoBehaviour
 
     void OnMouseDown()
     {
-        if (randomIdle != null) StopCoroutine(randomIdle);
-        if (checkCanEyesTrack != null) StopCoroutine(checkCanEyesTrack);
-        animator.Play("idle");
-        oldVelocity = transform.position;
+        //仅当没有在看UI时令其可移动
+        if (!EventSystem.current.IsPointerOverGameObject())
+        {
+            canMove = true;
+        }
+        else
+        {
+            canMove = false;
+        }
+
+
+
+
+        if (canMove)
+        {
+            if (randomIdle != null) StopCoroutine(randomIdle);
+            if (checkCanEyesTrack != null) StopCoroutine(checkCanEyesTrack);
+            animator.Play("idle");
+            oldVelocity = transform.position;
+        }
+
     }
 
     void OnMouseDrag()
     {
-        onDragFollowPos = mainCam.ScreenToWorldPoint(Input.mousePosition);
-
-        onDragFollowPos.z = 0;
-        if (lerpValue < 0.1f)
+        //仅当没有在看UI时
+        if (canMove)
         {
-            lerpValue += 0.02f;
-            onDragFollowPos = math.lerp(transform.position, onDragFollowPos, lerpValue);
+            onDragFollowPos = mainCam.ScreenToWorldPoint(Input.mousePosition);
+
+            onDragFollowPos.z = 0;
+            if (lerpValue < 0.1f)
+            {
+                lerpValue += 0.02f;
+                onDragFollowPos = math.lerp(transform.position, onDragFollowPos, lerpValue);
+            }
+
+            //Debug.Log(onDragFollowPos);
+            onDragFollowPos.x = Mathf.Clamp(onDragFollowPos.x, -boundX + PADDING, boundX - PADDING);
+            onDragFollowPos.y = Mathf.Clamp(onDragFollowPos.y, -boundY + PADDING, boundY - PADDING);
+
+            oldVelocity = transform.position;
+            transform.position = onDragFollowPos;
+            deltaVelocity = ((Vector2)transform.position - oldVelocity) == Vector2.zero ? deltaVelocity : ((Vector2)transform.position - oldVelocity);
+
+            transform.GetComponent<Rigidbody2D>().gravityScale = 0;
+            transform.GetComponent<BoxCollider2D>().enabled = false;
         }
-
-        //Debug.Log(onDragFollowPos);
-        onDragFollowPos.x = Mathf.Clamp(onDragFollowPos.x, -boundX + PADDING, boundX - PADDING);
-        onDragFollowPos.y = Mathf.Clamp(onDragFollowPos.y, -boundY + PADDING, boundY - PADDING);
-
-        oldVelocity = transform.position;
-        transform.position = onDragFollowPos;
-        deltaVelocity = ((Vector2)transform.position - oldVelocity) == Vector2.zero ? deltaVelocity : ((Vector2)transform.position - oldVelocity);
-
-        transform.GetComponent<Rigidbody2D>().gravityScale = 0;
-        transform.GetComponent<BoxCollider2D>().enabled = false;
-
     }
 
     void OnMouseUp()
     {
-        transform.GetComponent<Rigidbody2D>().gravityScale = GRAVITY_SCALE;
-        transform.GetComponent<BoxCollider2D>().enabled = true;
-        lerpValue = 0.02f;
 
-        // GetComponent<Rigidbody2D>().velocityX = 3;
-        GetComponent<Rigidbody2D>().AddForce(deltaVelocity * 8, ForceMode2D.Impulse);
+        //仅当没有在看UI时
+        if (canMove)
+        {
+            transform.GetComponent<Rigidbody2D>().gravityScale = GRAVITY_SCALE;
+            transform.GetComponent<BoxCollider2D>().enabled = true;
+            lerpValue = 0.02f;
 
-        // Debug.Log($"now {transform.position}  old {oldVelocity}");
+            // GetComponent<Rigidbody2D>().velocityX = 3;
+            GetComponent<Rigidbody2D>().AddForce(deltaVelocity * 8, ForceMode2D.Impulse);
 
-        ResetCoroutine();
+            // Debug.Log($"now {transform.position}  old {oldVelocity}");
+
+            ResetCoroutine();
+
+        }
     }
 
     /// <summary>
