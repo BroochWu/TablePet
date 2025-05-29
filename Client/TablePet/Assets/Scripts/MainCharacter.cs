@@ -94,13 +94,20 @@ public class MainCharacter : MonoBehaviour
         //当菜单可见时，有以下可能会关闭菜单
         //1 点击esc
         //2 鼠标点击任意位置 并且鼠标 不在界面上
-        if (Input.GetKeyDown(KeyCode.Escape) || (Input.GetMouseButtonDown(0) && !EventSystem.current.IsPointerOverGameObject()))
+        if (Input.GetKeyDown(KeyCode.Escape) || (Input.anyKeyDown && !EventSystem.current.IsPointerOverGameObject()))
         {
             UIManager.Instance.ShowUI("MenuView", false);
         }
         if (Input.GetMouseButtonUp(1))
         {
             UIManager.Instance.ShowUI("MenuView", true);
+        }
+    }
+    void OnApplicationFocus(bool hasFocus)
+    {
+        if (!hasFocus)
+        {
+            UIManager.Instance.ShowUI("MenuView", false);
         }
     }
 
