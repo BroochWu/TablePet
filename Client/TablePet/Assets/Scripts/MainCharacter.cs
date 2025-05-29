@@ -14,8 +14,8 @@ public class MainCharacter : MonoBehaviour
 
     float boundX;
     float boundY;
-    float pivotX;
-    float pivotY;
+    // float pivotX;
+    // float pivotY;
     const float PADDING = 0.3f;
     CubismLookTarget lookTarget;
     Coroutine randomIdle;//协程 - 随机idle
@@ -79,6 +79,7 @@ public class MainCharacter : MonoBehaviour
 
         animIdleStatesCount = cfg.Tables.tb.GlobalParam.Get("maincharacter_idle_count").IntValue;
 
+
         //Debug.Log(animIdleStatesCount);
 
         ResetCoroutine();
@@ -89,29 +90,9 @@ public class MainCharacter : MonoBehaviour
     {
         if (Input.GetMouseButtonUp(1))
         {
-            obj.transform.position = Input.mousePosition;
-            //需要根据基于屏幕中心点的位置来改变其pivot
-            if (mainCam.ScreenToViewportPoint(Input.mousePosition).x <= 0.5)
-            {
-                pivotX = 0;
-            }
-            else
-            {
-                pivotX = 1;
-            }
-            if (mainCam.ScreenToViewportPoint(Input.mousePosition).y <= 0.5)
-            {
-                pivotY = 0;
-            }
-            else
-            {
-                pivotY = 1;
-            }
-
-            obj.GetComponent<RectTransform>().pivot = new Vector2(pivotX, pivotY);
-            Debug.Log(mainCam.ScreenToViewportPoint(Input.mousePosition));
-
-
+            UIManager.Instance.ShowUI("MenuView",
+            !UIManager.Instance.uiInstances.Exists(obj => obj.name == "MenuView") );
+            
         }
     }
     // void Update()
@@ -206,7 +187,7 @@ public class MainCharacter : MonoBehaviour
     {
         while (true)
         {
-            Debug.Log("isCheckCanEyesTrack");
+            // Debug.Log("isCheckCanEyesTrack");
             lookTarget.ChangeCanEyesTrack(true);
             //等待随机时间后给他锁了
             int random = UnityEngine.Random.Range(wait_min, wait_max);
