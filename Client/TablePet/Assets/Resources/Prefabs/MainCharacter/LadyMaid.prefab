@@ -137,6 +137,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   obj: {fileID: 0}
   animator: {fileID: 0}
+  characterLayer:
+    serializedVersion: 2
+    m_Bits: 64
   animIdleStatesCount: 4
 --- !u!61 &8063978956749108086
 BoxCollider2D:

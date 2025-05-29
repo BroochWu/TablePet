@@ -1,14 +1,16 @@
 using System.Collections;
-using cfg;
 using Live2D.Cubism.Framework.LookAt;
 using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class MainCharacter : MonoBehaviour
+
 {
     public GameObject obj;
     public Animator animator;
+    public LayerMask characterLayer;
     Camera mainCam;
 
 
@@ -85,16 +87,45 @@ public class MainCharacter : MonoBehaviour
         ResetCoroutine();
 
     }
-
     void Update()
     {
+        Debug.Log("是否点到界面上" + EventSystem.current.IsPointerOverGameObject());
+
+        //当菜单可见时，有以下可能会关闭菜单
+        //1 点击esc
+        //2 鼠标点击任意位置 并且鼠标 不在界面上
+        if (Input.GetKeyDown(KeyCode.Escape) || (Input.GetMouseButtonDown(0) && !EventSystem.current.IsPointerOverGameObject()))
+        {
+            UIManager.Instance.ShowUI("MenuView", false);
+        }
         if (Input.GetMouseButtonUp(1))
         {
-            UIManager.Instance.ShowUI("MenuView",
-            !UIManager.Instance.uiInstances.Exists(obj => obj.name == "MenuView") );
-            
+            UIManager.Instance.ShowUI("MenuView", true);
         }
     }
+
+    // public void OnPointerClick(PointerEventData eventData)
+    // {
+    //     Debug.Log("OnPointerClick");
+    //     if (eventData.button == PointerEventData.InputButton.Right)
+    //     {  // 检测是否点击到了角色
+    //         Debug.Log("点击角色");
+    //         Ray ray = mainCam.ScreenPointToRay(Input.mousePosition);
+    //         RaycastHit hit;
+
+    //         if (Physics.Raycast(ray, out hit, Mathf.Infinity, characterLayer))
+    //         {
+    //             if (hit.transform == transform) // 确保点击的是这个角色
+    //             {
+    //                 // UIManager.Instance.ShowUI("MenuView",
+    //                 // !UIManager.Instance.uiInstances.Exists(obj => obj.name == "MenuView"));
+    //                 UIManager.Instance.ShowUI("MenuView", true);
+    //                 Debug.Log("点击角色");
+    //             }
+    //         }
+
+    //     }
+    // }
     // void Update()
     // {
     //     Debug.Log(mainCam.ViewportToWorldPoint(new Vector2(0, 0)));

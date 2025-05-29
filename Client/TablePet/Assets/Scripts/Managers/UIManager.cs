@@ -54,7 +54,7 @@ public class UIManager : MonoBehaviour
                 UICustom(name, instance);
                 return;
             }
-            // 查找预制体
+            //查找预制体
             GameObject prefab = null;
             foreach (var p in UIPrefabs)
             {
@@ -71,26 +71,25 @@ public class UIManager : MonoBehaviour
                 return;
             }
 
-            // 修复4：使用安全的父节点获取方式
-            Transform parent = uiParent != null ? uiParent : GameObject.Find("Canvas")?.transform;
-            if (parent == null)
+            //以防万一先检测父节点在不在
+            if (uiParent == null)
             {
                 Debug.LogError("找不到UI父节点!");
                 return;
             }
 
-            instance = Instantiate(prefab, parent);
+            instance = Instantiate(prefab, uiParent);
             instance.name = name; // 确保名称一致
             uiInstances.Add(instance);
 
             UICustom(name, instance);
             Debug.Log($"创建UI: {name}");
         }
-        else // 隐藏/销毁UI
+        else //隐藏/销毁UI
         {
             if (instance != null)
             {
-                // 修复5：从列表中移除并销毁
+                //从游戏和实例列表中移除并销毁
                 uiInstances.Remove(instance);
                 Destroy(instance);
                 Debug.Log($"销毁UI: {name}");
