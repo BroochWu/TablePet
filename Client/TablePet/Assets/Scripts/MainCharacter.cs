@@ -46,7 +46,6 @@ public class MainCharacter : MonoBehaviour
     Vector2 deltaVelocity;
 
     Vector3 onDragFollowPos;//拖动时跟随的新位置
-                            // Vector3 offsetPos;//相对于按下时鼠标的位置
 
     void Awake()
     {
@@ -75,21 +74,31 @@ public class MainCharacter : MonoBehaviour
     void Start()
     {
         transform.GetComponent<Rigidbody2D>().gravityScale = GRAVITY_SCALE;
-        boundX = mainCam.ViewportToWorldPoint(new Vector2(1, 1)).x;
-        boundY = mainCam.ViewportToWorldPoint(new Vector2(1, 1)).y;
+        // boundX = mainCam.ViewportToWorldPoint(new Vector2(1, 1)).x;
+        // boundY = mainCam.ViewportToWorldPoint(new Vector2(1, 1)).y;
 
 
         animIdleStatesCount = cfg.Tables.tb.GlobalParam.Get("maincharacter_idle_count").IntValue;
 
 
-        //Debug.Log(animIdleStatesCount);
-
         ResetCoroutine();
 
     }
+
+    private void UpdateScreenBounds()
+    {
+        if (mainCam == null) mainCam = Camera.main;
+
+        Vector3 corner = mainCam.ViewportToWorldPoint(
+            new Vector3(1, 1, mainCam.nearClipPlane)
+        );
+
+        boundX = corner.x;
+        boundY = corner.y;
+    }
+
     void Update()
     {
-        //        Debug.Log("是否点到界面上" + EventSystem.current.IsPointerOverGameObject());
 
         //当菜单可见时，有以下可能会关闭菜单
         //1 点击esc
@@ -104,33 +113,6 @@ public class MainCharacter : MonoBehaviour
         }
     }
 
-    // public void OnPointerClick(PointerEventData eventData)
-    // {
-    //     Debug.Log("OnPointerClick");
-    //     if (eventData.button == PointerEventData.InputButton.Right)
-    //     {  // 检测是否点击到了角色
-    //         Debug.Log("点击角色");
-    //         Ray ray = mainCam.ScreenPointToRay(Input.mousePosition);
-    //         RaycastHit hit;
-
-    //         if (Physics.Raycast(ray, out hit, Mathf.Infinity, characterLayer))
-    //         {
-    //             if (hit.transform == transform) // 确保点击的是这个角色
-    //             {
-    //                 // UIManager.Instance.ShowUI("MenuView",
-    //                 // !UIManager.Instance.uiInstances.Exists(obj => obj.name == "MenuView"));
-    //                 UIManager.Instance.ShowUI("MenuView", true);
-    //                 Debug.Log("点击角色");
-    //             }
-    //         }
-
-    //     }
-    // }
-    // void Update()
-    // {
-    //     Debug.Log(mainCam.ViewportToWorldPoint(new Vector2(0, 0)));
-    //     Debug.Log(mainCam.ViewportToWorldPoint(new Vector2(1, 1)));
-    // }
 
     void OnMouseDown()
     {
@@ -159,9 +141,13 @@ public class MainCharacter : MonoBehaviour
 
     void OnMouseDrag()
     {
+
+
         //仅当没有在看UI时
         if (canMove)
         {
+            //拖拽时动态更新屏幕分辨率
+            UpdateScreenBounds();
             onDragFollowPos = mainCam.ScreenToWorldPoint(Input.mousePosition);
 
             onDragFollowPos.z = 0;
