@@ -280,25 +280,29 @@ public class BaiduMapService : MonoBehaviour
                     else // 状态码非0表示错误
                     {
                         // 状态码40表示无效的区域编码
-                        if (weatherData.status == 40)
+                        switch (weatherData.status)
                         {
-                            // 特殊处理无效区域编码错误
-                            LastError = $"区域编码无效: {adcode}，使用默认天气";
-                            Debug.LogError(LastError);
+                            case 4://配额校验失败
+                                LastError = $"配额校验失败！今日已达上限！";
+                                Debug.LogError(LastError);
+                                break;
 
-                            // 使用默认天气
-                            ApplyDefaultWeather();
-                        }
-                        else
-                        {
-                            // 其他错误处理
-                            string errorMsg = weatherData.message ?? "未知错误";
-                            LastError = $"天气查询失败：状态码 {weatherData.status}，错误：{errorMsg}";
-                            Debug.LogError(LastError);
 
-                            // 使用默认天气
-                            ApplyDefaultWeather();
+                            case 40: // 无效区域编码错误
+                                LastError = $"区域编码无效: {adcode}，使用默认天气";
+                                Debug.LogError(LastError);
+                                break;
+
+                            default:// 其他错误处理
+                                string errorMsg = weatherData.message ?? "未知错误";
+                                LastError = $"天气查询失败：状态码 {weatherData.status}，错误：{errorMsg}";
+                                Debug.LogError(LastError);
+
+                                break;
+
                         }
+                        // 使用默认天气
+                        ApplyDefaultWeather();
                     }
                 }
                 else

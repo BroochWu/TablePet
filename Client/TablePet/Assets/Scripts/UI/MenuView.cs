@@ -12,6 +12,7 @@ public class MainMenu : MonoBehaviour
     public GameObject calendar_date;
     public GameObject calendar_ip;
     public GameObject calendar_weather;
+    public GameObject calendar_Temperature;
     public GameObject todolist;
     public GameObject alermclock;
     public GameObject settings;
@@ -47,6 +48,7 @@ public class MainMenu : MonoBehaviour
                 // 显示天气数据
                 calendar_ip.GetComponent<Text>().text = mapService.CityName;
                 calendar_weather.GetComponent<Text>().text = mapService.weatherIns.now.text;
+                calendar_Temperature.GetComponent<Text>().text = mapService.weatherIns.now.temp + "℃";
             }
             else if (!string.IsNullOrEmpty(mapService.LastError))
             {
