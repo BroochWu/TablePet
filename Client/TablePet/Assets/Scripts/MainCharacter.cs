@@ -89,7 +89,7 @@ public class MainCharacter : MonoBehaviour
     }
     void Update()
     {
-        Debug.Log("是否点到界面上" + EventSystem.current.IsPointerOverGameObject());
+        //        Debug.Log("是否点到界面上" + EventSystem.current.IsPointerOverGameObject());
 
         //当菜单可见时，有以下可能会关闭菜单
         //1 点击esc
