@@ -26,9 +26,9 @@ public class BaiduMapService : MonoBehaviour
     [System.Serializable]
     public class DefaultWeather
     {
-        public string locationName = "北京";
-        public string temp = "25";
-        public string feelsLike = "26";
+        public string locationName = "未知";
+        public string temp = "--";
+        public string feelsLike = "--";
         public string text = "晴";
         public string windDir = "东风";
         public string humidity = "50";
@@ -295,7 +295,7 @@ public class BaiduMapService : MonoBehaviour
 
                             default:// 其他错误处理
                                 string errorMsg = weatherData.message ?? "未知错误";
-                                LastError = $"天气查询失败：状态码 {weatherData.status}，错误：{errorMsg}";
+                                LastError = $"天气查询失败：状态码 {weatherData.status}，错误：{errorMsg}，查询官方文档【https://lbsyun.baidu.com/faq/api?title=webapi/guide/webservice-geocoding-base#%E6%9C%8D%E5%8A%A1%E7%8A%B6%E6%80%81%E7%A0%81】";
                                 Debug.LogError(LastError);
 
                                 break;

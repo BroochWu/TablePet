@@ -1,9 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
-using UnityEngine.SceneManagement;
 using System;
-using UnityEngine.Networking;
 
 public class MainMenu : MonoBehaviour
 {
@@ -33,10 +30,14 @@ public class MainMenu : MonoBehaviour
         GetCalendar();
     }
 
+    void Update()
+    {
+        calendar_date.GetComponent<Text>().text = DateTime.Now.ToString();
+    }
+
 
     void GetCalendar()
     {
-        calendar_date.GetComponent<Text>().text = DateTime.Today.ToString();
         // string ip;
         // GetIP(out ip);
         // calendar_ip.GetComponent<Text>().text = ip;

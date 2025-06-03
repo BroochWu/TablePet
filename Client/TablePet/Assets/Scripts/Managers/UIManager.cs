@@ -6,7 +6,7 @@ public class UIManager : MonoBehaviour
 {
     public static UIManager Instance;
     public List<GameObject> uiInstances = new List<GameObject>();
-
+    public string uiPrefPath = "Prefabs/UI";
 
 
     GameObject[] UIPrefabs;
@@ -31,7 +31,7 @@ public class UIManager : MonoBehaviour
 
     void Start()
     {
-        UIPrefabs = Resources.LoadAll<GameObject>("UI");
+        UIPrefabs = Resources.LoadAll<GameObject>(uiPrefPath);
         foreach (Transform child in uiParent)
         {
             Destroy(child.gameObject);
