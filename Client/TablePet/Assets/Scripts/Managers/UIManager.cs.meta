@@ -1,2 +1,14 @@
 fileFormatVersion: 2
 guid: acccdcb6a6b44e44ab3f8a1295dad451
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - uiPrefTips: {fileID: 6631024242975719240, guid: 1dc343d147902954f906e5551f613d4f, type: 3}
+  - uiLayer: {instanceID: 0}
+  - tipsLayer: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

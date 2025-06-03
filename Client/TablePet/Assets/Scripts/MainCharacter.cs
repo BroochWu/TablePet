@@ -8,7 +8,6 @@ using UnityEngine.EventSystems;
 public class MainCharacter : MonoBehaviour
 
 {
-    public GameObject obj;
     public Animator animator;
     public LayerMask characterLayer;
     Camera mainCam;
@@ -19,7 +18,7 @@ public class MainCharacter : MonoBehaviour
     bool canMove;
 
     const float PADDING = 0.3f;
-    CubismLookTarget lookTarget;
+    Cursor lookTarget;
     Coroutine randomIdle;//协程 - 随机idle
     Coroutine checkCanEyesTrack;//协程 - 检测是否可以眼动
 
@@ -47,6 +46,9 @@ public class MainCharacter : MonoBehaviour
 
     Vector3 onDragFollowPos;//拖动时跟随的新位置
 
+    string rolePrefName = "kanari";
+    public GameObject ParamAngleX, ParamAngleY, ParamEyeBallX, ParamEyeBallY;
+
     void Awake()
     {
         mainCam = Camera.main;
@@ -63,9 +65,40 @@ public class MainCharacter : MonoBehaviour
 
         if (!lookTarget)
         {
-            lookTarget = GetComponentInChildren<CubismLookController>().Target.GetComponent<CubismLookTarget>();
+            lookTarget = GetComponentInChildren<CubismLookController>().Target.GetComponent<Cursor>();
         }
 
+
+        rolePrefName = "kanari";
+
+        // Debug.Log(gameObject.transform.Find($"{rolePrefName}/Parameters/ParamAngleX").name);
+
+        ParamAngleX = transform.Find($"{rolePrefName}/Parameters/ParamAngleX").gameObject;
+        if (ParamAngleX != null && !ParamAngleX.TryGetComponent<CubismLookParameter>(out _))
+        {
+            ParamAngleX.AddComponent<CubismLookParameter>();
+        }
+
+
+        ParamAngleY = transform.Find($"{rolePrefName}/Parameters/ParamAngleY").gameObject;
+        if (ParamAngleY != null && !ParamAngleY.TryGetComponent<CubismLookParameter>(out _))
+        {
+            ParamAngleY.AddComponent<CubismLookParameter>();
+        }
+
+
+        ParamEyeBallX = gameObject.transform.Find($"{rolePrefName}/Parameters/ParamEyeBallX").gameObject;
+        if (ParamEyeBallX != null && !ParamEyeBallX.TryGetComponent<CubismLookParameter>(out _))
+        {
+            ParamEyeBallX.AddComponent<CubismLookParameter>();
+        }
+
+
+        ParamEyeBallY = gameObject.transform.Find($"{rolePrefName}/Parameters/ParamEyeBallY").gameObject;
+        if (ParamEyeBallY != null && !ParamEyeBallY.TryGetComponent<CubismLookParameter>(out _))
+        {
+            ParamEyeBallY.AddComponent<CubismLookParameter>();
+        }
 
         //之后应该播放开场动画
         //animator.Play("idle");

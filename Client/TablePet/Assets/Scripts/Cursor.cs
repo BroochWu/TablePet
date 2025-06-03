@@ -1,7 +1,7 @@
 using Live2D.Cubism.Framework.LookAt;
 using UnityEngine;
 
-public class CubismLookTarget : MonoBehaviour, ICubismLookTarget
+public class Cursor : MonoBehaviour,ICubismLookTarget
 {
     bool canEyesTrack { get; set; }//如果不可眼动
 

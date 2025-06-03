@@ -72,6 +72,14 @@ public class MainMenu : MonoBehaviour
     }
 
 
+    public void OpenTodolist()
+    {
+        UIManager.Instance.Tips("暂未开发");
+    }
+
+
+
+
     // void GetIP(out string iptext)
     // {
     //     UnityWebRequest request = UnityWebRequest.Get("https://api.map.baidu.com/location/ip?ip=111.206.214.37&coor=bd09ll&ak=JtK7R851zZbhBixtq55B9ORoVN8Vwtpl");

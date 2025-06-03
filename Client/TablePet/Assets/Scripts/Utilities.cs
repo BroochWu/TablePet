@@ -13,6 +13,13 @@ namespace cfg
 
     }
 }
-public class Utilities : MonoBehaviour
-{
-}
+
+
+// namespace Utilities
+// { 
+// public class Tips : MonoBehaviour
+// {
+    
+// }
+
+// }

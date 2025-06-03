@@ -129,7 +129,7 @@ public class BaiduMapService : MonoBehaviour
             {
                 // 获取原始响应数据
                 string rawResponse = ipRequest.downloadHandler.text;
-                Debug.Log($"IP定位API响应: {rawResponse}");
+                //Debug.Log($"IP定位API响应: {rawResponse}");
 
                 // 将JSON响应反序列化为对象
                 IPLocationResult ipData = JsonUtility.FromJson<IPLocationResult>(rawResponse);
@@ -222,7 +222,7 @@ public class BaiduMapService : MonoBehaviour
             {
                 // 获取原始响应数据
                 string rawResponse = weatherRequest.downloadHandler.text;
-                Debug.Log($"天气API响应: {rawResponse}");
+                //Debug.Log($"天气API响应: {rawResponse}");
 
                 // 将JSON响应反序列化为对象
                 WeatherResult weatherData = JsonUtility.FromJson<WeatherResult>(rawResponse);

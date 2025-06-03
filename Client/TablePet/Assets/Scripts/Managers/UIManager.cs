@@ -1,16 +1,29 @@
 // UI管理器
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
     public static UIManager Instance;
     public List<GameObject> uiInstances = new List<GameObject>();
     public string uiPrefPath = "Prefabs/UI";
+    GameObject TipsInstance;
+    Coroutine TipsCor;
+
+
+
+    [Header("=========预制体=========")]
+    public GameObject uiPrefTips;
+
+    [Header("=========地址=========")]
+    public Transform uiLayer;
+    public Transform tipsLayer;
 
 
     GameObject[] UIPrefabs;
-    [SerializeField] Transform uiParent;
+    // [SerializeField] Transform uiParent;
 
     void Awake()
     {
@@ -25,14 +38,20 @@ public class UIManager : MonoBehaviour
 
         Debug.Log("UI管理器已启动");
 
-        if (uiParent == null) uiParent = GameObject.Find("Canvas")?.transform;
+        if (uiLayer == null) uiLayer = GameObject.Find("Canvas/UI_Layer")?.transform;
+        if (tipsLayer == null) tipsLayer = GameObject.Find("Canvas/Tips_Layer")?.transform;
 
     }
 
     void Start()
     {
         UIPrefabs = Resources.LoadAll<GameObject>(uiPrefPath);
-        foreach (Transform child in uiParent)
+        foreach (Transform child in uiLayer)
+        {
+            Destroy(child.gameObject);
+            Debug.LogWarning(child.name + "已销毁！请不要在该节点挂物体！");
+        }
+        foreach (Transform child in tipsLayer)
         {
             Destroy(child.gameObject);
             Debug.LogWarning(child.name + "已销毁！请不要在该节点挂物体！");
@@ -49,10 +68,10 @@ public class UIManager : MonoBehaviour
     {
         if (!hasFocus)
         {
+            //切换焦点时关闭menuview
             ShowUI("MenuView", false);
         }
     }
-
 
 
 
@@ -90,13 +109,13 @@ public class UIManager : MonoBehaviour
             }
 
             //以防万一先检测父节点在不在
-            if (uiParent == null)
+            if (uiLayer == null)
             {
                 Debug.LogError("找不到UI父节点!");
                 return;
             }
 
-            instance = Instantiate(prefab, uiParent);
+            instance = Instantiate(prefab, uiLayer);
             instance.name = name; // 确保名称一致
             uiInstances.Add(instance);
 
@@ -149,6 +168,38 @@ public class UIManager : MonoBehaviour
                 break;
         }
 
+    }
+
+
+    public void Tips(string tipsStr)
+    {
+        if (TipsInstance != null)
+        {
+            Destroy(TipsInstance);
+        }
+
+
+        if (TipsCor != null)
+        {
+            StopCoroutine(TipsCor);
+        }
+        TipsCor = StartCoroutine(ShowTips(tipsStr));
+
+
+    }
+
+    IEnumerator ShowTips(string tipsStr)
+    {
+        TipsInstance = Instantiate(uiPrefTips, tipsLayer);
+
+        //tips位置和角色绑定
+        TipsInstance.transform.position = Input.mousePosition;
+
+        TipsInstance.GetComponentInChildren<Text>().text = tipsStr;
+
+
+        yield return new WaitForSeconds(3);
+        Destroy(TipsInstance);
     }
 
 }
