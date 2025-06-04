@@ -4,7 +4,7 @@ MonoImporter:
   externalObjects: {}
   serializedVersion: 2
   defaultReferences:
-  - uiPrefTips: {fileID: 6631024242975719240, guid: 1dc343d147902954f906e5551f613d4f, type: 3}
+  - uiPrefTips: {instanceID: 0}
   - uiLayer: {instanceID: 0}
   - tipsLayer: {instanceID: 0}
   executionOrder: 0

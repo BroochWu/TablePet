@@ -1,5 +1,6 @@
 using System.Collections;
 using Live2D.Cubism.Framework.LookAt;
+using Live2D.Cubism.Samples.OriginalWorkflow.Demo;
 using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -18,7 +19,7 @@ public class MainCharacter : MonoBehaviour
     bool canMove;
 
     const float PADDING = 0.3f;
-    Cursor lookTarget;
+    [SerializeField] Cursor lookTarget;
     Coroutine randomIdle;//协程 - 随机idle
     Coroutine checkCanEyesTrack;//协程 - 检测是否可以眼动
 
@@ -52,63 +53,20 @@ public class MainCharacter : MonoBehaviour
     void Awake()
     {
         mainCam = Camera.main;
-        if (!animator)
-        {
-            animator = GetComponentInChildren<Animator>();
-        }
-        foreach (var i in animator.parameters)
-        {
-            if (i.type == AnimatorControllerParameterType.Trigger)
-                animator.ResetTrigger(i.name);
-        }
 
-
-        if (!lookTarget)
-        {
-            lookTarget = GetComponentInChildren<CubismLookController>().Target.GetComponent<Cursor>();
-        }
+        ResetAnimator();
+        CheckLookTarget();
 
 
         rolePrefName = "kanari";
-
-        // Debug.Log(gameObject.transform.Find($"{rolePrefName}/Parameters/ParamAngleX").name);
-
-        ParamAngleX = transform.Find($"{rolePrefName}/Parameters/ParamAngleX").gameObject;
-        if (ParamAngleX != null && !ParamAngleX.TryGetComponent<CubismLookParameter>(out _))
-        {
-            ParamAngleX.AddComponent<CubismLookParameter>();
-        }
+        ResetCubismLookParameter(rolePrefName);
 
 
-        ParamAngleY = transform.Find($"{rolePrefName}/Parameters/ParamAngleY").gameObject;
-        if (ParamAngleY != null && !ParamAngleY.TryGetComponent<CubismLookParameter>(out _))
-        {
-            ParamAngleY.AddComponent<CubismLookParameter>();
-        }
-
-
-        ParamEyeBallX = gameObject.transform.Find($"{rolePrefName}/Parameters/ParamEyeBallX").gameObject;
-        if (ParamEyeBallX != null && !ParamEyeBallX.TryGetComponent<CubismLookParameter>(out _))
-        {
-            ParamEyeBallX.AddComponent<CubismLookParameter>();
-        }
-
-
-        ParamEyeBallY = gameObject.transform.Find($"{rolePrefName}/Parameters/ParamEyeBallY").gameObject;
-        if (ParamEyeBallY != null && !ParamEyeBallY.TryGetComponent<CubismLookParameter>(out _))
-        {
-            ParamEyeBallY.AddComponent<CubismLookParameter>();
-        }
-
-        //之后应该播放开场动画
-        //animator.Play("idle");
     }
 
     void Start()
     {
         transform.GetComponent<Rigidbody2D>().gravityScale = GRAVITY_SCALE;
-        // boundX = mainCam.ViewportToWorldPoint(new Vector2(1, 1)).x;
-        // boundY = mainCam.ViewportToWorldPoint(new Vector2(1, 1)).y;
 
 
         animIdleStatesCount = cfg.Tables.tb.GlobalParam.Get("maincharacter_idle_count").IntValue;
@@ -116,6 +74,9 @@ public class MainCharacter : MonoBehaviour
 
         ResetCoroutine();
 
+
+        //之后应该播放开场动画
+        animator.Play("Hello");
     }
 
     private void UpdateScreenBounds()
@@ -138,11 +99,11 @@ public class MainCharacter : MonoBehaviour
         //2 鼠标点击任意位置 并且鼠标 不在界面上
         if (Input.GetKeyDown(KeyCode.Escape) || (Input.anyKeyDown && !EventSystem.current.IsPointerOverGameObject()))
         {
-            UIManager.Instance.ShowUI("MenuView", false);
+            UIManager.Instance.ShowMenu(false);
         }
         if (Input.GetMouseButtonUp(1))
         {
-            UIManager.Instance.ShowUI("MenuView", true);
+            UIManager.Instance.ShowMenu(true);
         }
     }
 
@@ -305,4 +266,83 @@ public class MainCharacter : MonoBehaviour
         }
         return;
     }
+
+
+
+    #region 角色创建时的方法组
+    /// <summary>
+    /// 锚定跟随对象是否存在
+    /// </summary>
+    void CheckLookTarget()
+    {
+        if (lookTarget)
+        {
+            Debug.Log($"跟随对象已存在：{lookTarget.name}");
+            return;
+        }
+
+        lookTarget = GetComponentInChildren<Cursor>();
+        //重设跟随目标
+        GetComponentInChildren<CubismLookController>().Target = lookTarget;
+
+
+    }
+
+    /// <summary>
+    /// 加载并重置状态机
+    /// </summary>
+    void ResetAnimator()
+    {
+
+        if (!animator)
+        {
+            animator = GetComponentInChildren<Animator>();
+        }
+        foreach (var i in animator.parameters)
+        {
+            if (i.type == AnimatorControllerParameterType.Trigger)
+                animator.ResetTrigger(i.name);
+        }
+    }
+
+
+
+    /// <summary>
+    /// 重置眼动参数
+    /// </summary>
+    /// <param name="_roleName">角色预制体名称</param>
+    void ResetCubismLookParameter(string _roleName)
+    {
+        ParamAngleX = transform.Find($"{_roleName}/Parameters/ParamAngleX").gameObject;
+        if (ParamAngleX != null && !ParamAngleX.TryGetComponent<CubismLookParameter>(out _))
+        {
+            ParamAngleX.AddComponent<CubismLookParameter>();
+        }
+
+
+        ParamAngleY = transform.Find($"{_roleName}/Parameters/ParamAngleY").gameObject;
+        if (ParamAngleY != null && !ParamAngleY.TryGetComponent<CubismLookParameter>(out _))
+        {
+            ParamAngleY.AddComponent<CubismLookParameter>();
+        }
+
+
+        ParamEyeBallX = gameObject.transform.Find($"{_roleName}/Parameters/ParamEyeBallX").gameObject;
+        if (ParamEyeBallX != null && !ParamEyeBallX.TryGetComponent<CubismLookParameter>(out _))
+        {
+            ParamEyeBallX.AddComponent<CubismLookParameter>();
+        }
+
+
+        ParamEyeBallY = gameObject.transform.Find($"{_roleName}/Parameters/ParamEyeBallY").gameObject;
+        if (ParamEyeBallY != null && !ParamEyeBallY.TryGetComponent<CubismLookParameter>(out _))
+        {
+            ParamEyeBallY.AddComponent<CubismLookParameter>();
+        }
+
+    }
+
+
+    #endregion
+
 }

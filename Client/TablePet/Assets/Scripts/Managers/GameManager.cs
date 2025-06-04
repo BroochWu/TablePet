@@ -11,7 +11,6 @@ public class GameManager : MonoBehaviour
 
     void Awake()
     {
-        MainCharacterName = "LadyMaid";
 
 
         // 确保只有一个实例
@@ -24,16 +23,8 @@ public class GameManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-
-        if (mainCharacterObj == null) mainCharacterObj = Resources.Load<GameObject>($"Prefabs/MainCharacter/{MainCharacterName}");
-
-
-        if (mainCharacterIns == null)
-            mainCharacterIns = GameObject.FindWithTag("Player").gameObject;
-
-
-
         MainCharacterLayer = GameObject.Find("MainCharacter").transform;
+
 
 
         Debug.Log("游戏管理器已启动");
@@ -41,7 +32,7 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        //StartGame();
+        StartGame();
     }
 
     // 示例方法
@@ -49,21 +40,66 @@ public class GameManager : MonoBehaviour
     {
         Debug.Log("游戏开始！");
 
+
+
+        //创建角色
+        ClearPathAndReCreateMainCharacter();
+
+
+
+    }
+
+    /// <summary>
+    /// 重新创建角色，会清空目录
+    /// </summary>
+    void ClearPathAndReCreateMainCharacter()
+    {
+        //先清理目录，仅开始游戏时清理，以免后续需要出现多角色
         foreach (Transform child in MainCharacterLayer)
         {
             Destroy(child.gameObject);
             Debug.LogWarning(child.name + "已销毁！请不要在该节点挂物体！");
         }
 
+        CreateMainCharacter();
+
+    }
+
+
+    /// <summary>
+    /// 创建桌宠主角色
+    /// </summary>
+    void CreateMainCharacter()
+    {
+        // //如果实例已存在，就跳过创建
+        // if (mainCharacterIns != null)
+        // {
+        //     Debug.LogWarning("主角已存在，跳过创建！");
+        //     return;
+        // }
+
+        // //否则就试试看能否找到
+        // mainCharacterIns = GameObject.FindWithTag("Player")?.gameObject;
+        // if (mainCharacterIns != null)
+        // {
+        //     Debug.Log($"实例已加载：{mainCharacterIns}");
+        //     return;
+        // }
+
+        //如果还找不到，就创建
+
+        //要创建的预制体
+
+        if (mainCharacterObj == null)
+        {
+
+            MainCharacterName = "LadyMaid";
+            mainCharacterObj = Resources.Load<GameObject>($"Prefabs/MainCharacter/{MainCharacterName}");
+        }
+
+
+
         mainCharacterIns = Instantiate(mainCharacterObj, MainCharacterLayer);
-
-
-
-
-
-
-
-
 
     }
 }

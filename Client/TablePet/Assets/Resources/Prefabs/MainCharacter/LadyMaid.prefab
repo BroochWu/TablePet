@@ -139,6 +139,7 @@ MonoBehaviour:
   characterLayer:
     serializedVersion: 2
     m_Bits: 64
+  lookTarget: {fileID: 0}
   animIdleStatesCount: 4
   ParamAngleX: {fileID: 1033601582093736035}
   ParamAngleY: {fileID: 1465863195893705133}

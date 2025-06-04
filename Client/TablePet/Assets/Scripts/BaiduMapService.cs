@@ -256,11 +256,11 @@ public class BaiduMapService : MonoBehaviour
                             if (weatherIns.now != null)
                             {
                                 // 记录各项天气指标
-                                Debug.Log($"天气状况：{weatherIns.now.text}");
-                                Debug.Log($"当前温度：{weatherIns.now.temp}℃");
-                                Debug.Log($"体感温度：{weatherIns.now.feelsLike}℃");
-                                Debug.Log($"风向风力：{weatherIns.now.windDir}");
-                                Debug.Log($"空气湿度：{weatherIns.now.humidity}%");
+                                // Debug.Log($"天气状况：{weatherIns.now.text}");
+                                // Debug.Log($"当前温度：{weatherIns.now.temp}℃");
+                                // Debug.Log($"体感温度：{weatherIns.now.feelsLike}℃");
+                                // Debug.Log($"风向风力：{weatherIns.now.windDir}");
+                                // Debug.Log($"空气湿度：{weatherIns.now.humidity}%");
                             }
                             else
                             {
