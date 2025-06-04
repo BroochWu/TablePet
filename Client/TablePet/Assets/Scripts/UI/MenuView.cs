@@ -27,6 +27,7 @@ public class MainMenu : MonoBehaviour
 
     void Start()
     {
+        calendar_date.GetComponent<Text>().text = DateTime.Now.ToString();
         GetCalendar();
     }
 
