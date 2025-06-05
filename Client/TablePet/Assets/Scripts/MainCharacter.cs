@@ -84,6 +84,7 @@ public class MainCharacter : MonoBehaviour
 
 
         animIdleStatesCount = cfg.Tables.tb.GlobalParam.Get("maincharacter_idle_count").IntValue;
+        // Debug.Log("animIdleStatesCount" + animIdleStatesCount);
 
 
         ResetCoroutine();
