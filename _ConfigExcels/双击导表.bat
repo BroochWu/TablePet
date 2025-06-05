@@ -6,7 +6,7 @@ dotnet %LUBAN_DLL% ^
     -c cs-simple-json ^
     -d json  ^
     --conf luban.conf ^
-    -x outputCodeDir=..\Client\TablePet\Assets\Output\CSharp ^
-    -x outputDataDir=..\Client\TablePet\Assets\Output\Json
+    -x outputCodeDir=..\Client\TablePet\Assets\Scripts\Luban\Output\CSharp ^
+    -x outputDataDir=..\Client\TablePet\Assets\StreamingAssets\Luban\Output\Json
 
 pause

@@ -1,26 +1,26 @@
-//通用方法，静态，不挂载场景中
-
+using UnityEngine;
 using System.IO;
 using SimpleJSON;
-using UnityEngine;
-
 
 namespace cfg
 {
     public partial class Tables
     {
-#if UNITY_EDITOR
-        public static Tables tb = new cfg.Tables(file => JSON.Parse(File.ReadAllText($"Assets/Output/Json/{file}.json")));
-#endif
+        public static Tables tb
+        {
+            get
+            {
+                return new cfg.Tables(file =>
+                JSON.Parse(File.ReadAllText(
+                    Application.streamingAssetsPath + $"/Luban/Output/Json/{file}.json")
+                    )
+                    );
+            }
+
+        }
+
+
+
+
     }
 }
-
-
-// namespace Utilities
-// { 
-// public class Tips : MonoBehaviour
-// {
-
-// }
-
-// }
