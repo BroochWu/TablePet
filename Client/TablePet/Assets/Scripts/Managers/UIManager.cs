@@ -114,9 +114,13 @@ public class UIManager : MonoBehaviour
     /// <param name="_isShow">True显示，False隐藏</param>
     public void ShowMenu(bool _isShow)
     {
+
+        //打开菜单期间无法眼动,关闭就可以眼动
+        MainCharacter.Instance.lookTarget.ChangeCanEyesTrack(!_isShow);
+
+
         //【可优化】如果是隐藏UI的话，为啥还得加载预制体？
         GameObject obj = Resources.Load<GameObject>($"{uiPrefPath}/{menuPrefabName}");
-
         BaseShowSingletonUI(obj, _isShow, UI_LAYER_TYPES.UI_LAYER);
     }
 
@@ -268,7 +272,7 @@ public class UIManager : MonoBehaviour
             out Vector3 worldPoint);
         TipsInstance.transform.position = worldPoint;
 
-        
+
         TipsInstance.GetComponentInChildren<Text>().text = tipsStr;
 
 
