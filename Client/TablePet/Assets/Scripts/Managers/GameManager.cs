@@ -12,7 +12,11 @@ public class GameManager : MonoBehaviour
     void Awake()
     {
         //锁帧
-        Application.targetFrameRate = 160; 
+        Application.targetFrameRate = 160;
+        QualitySettings.vSyncCount = 0;
+
+
+
 
         // 确保只有一个实例
         if (Instance != null)

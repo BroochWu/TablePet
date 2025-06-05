@@ -47,6 +47,7 @@ public class WindowTransparent : MonoBehaviour
     const int GWL_EXSTYLE = -20;
     const uint WS_EX_LAYERED = 0x00080000;
     const uint LWA_COLORKEY = 0x00000001;
+    const uint LWA_ALPHA = 0x00000002;
 
     private IntPtr hWnd;
 
