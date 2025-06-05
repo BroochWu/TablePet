@@ -76,7 +76,7 @@ public class MainCharacter : MonoBehaviour
 
 
         //之后应该播放开场动画
-        animator.Play("Hello");
+        animator.SetTrigger("Hello");
     }
 
     private void UpdateScreenBounds()
