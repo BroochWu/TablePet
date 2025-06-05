@@ -5,7 +5,8 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
     public GameObject mainCharacterObj;
-    public GameObject mainCharacterIns;
+
+
     Transform MainCharacterLayer;
     string MainCharacterName;
 
@@ -104,8 +105,24 @@ public class GameManager : MonoBehaviour
 
 
 
-        mainCharacterIns = Instantiate(mainCharacterObj, MainCharacterLayer);
+        Instantiate(mainCharacterObj, MainCharacterLayer);
 
+    }
+
+    /// <summary>
+    /// 退出游戏
+    /// </summary>
+    public void GameQuit()
+    {
+        MainCharacter.Instance.OnGameQuitRole();
+        MainCharacter.Instance.lookTarget.ChangeCanEyesTrack(false);
+        Invoke("InvokeGameQuit", 2f);
+
+    }
+
+    void InvokeGameQuit()
+    {
+        Application.Quit();
     }
 }
 

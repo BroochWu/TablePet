@@ -42,6 +42,8 @@ public class UIManager : MonoBehaviour
 
 
     [Header("=========地址=========")]
+    Camera uiCamera;
+    Canvas uiCanvas;
     Transform uiLayer;
     Transform tipsLayer;
 
@@ -61,9 +63,11 @@ public class UIManager : MonoBehaviour
 
         Debug.Log("UI管理器已启动");
 
-        if (uiLayer == null) uiLayer = GameObject.Find("Canvas/UI_Layer")?.transform;
-        if (tipsLayer == null) tipsLayer = GameObject.Find("Canvas/Tips_Layer")?.transform;
+        if (uiCamera == null) uiCamera = GameObject.Find("UI Camera")?.GetComponent<Camera>();
+        if (uiCanvas == null) uiCanvas = GameObject.Find("UI/Canvas")?.GetComponent<Canvas>();
 
+        if (uiLayer == null) uiLayer = uiCanvas.transform.Find("UI_Layer")?.transform;
+        if (tipsLayer == null) tipsLayer = uiCanvas.transform.Find("Tips_Layer")?.transform;
 
         // UIPrefabs = Resources.LoadAll<GameObject>(uiPrefPath);
 
@@ -212,7 +216,16 @@ public class UIManager : MonoBehaviour
                 float pivotY = viewportPos.y <= 0.5f ? 0 : 1;
 
                 instance.GetComponent<RectTransform>().pivot = new Vector2(pivotX, pivotY);
-                instance.transform.position = Input.mousePosition;
+                //鼠标点击的位置就是菜单生成的位置
+                // instance.transform.position = Input.mousePosition;
+
+                RectTransformUtility.ScreenPointToWorldPointInRectangle(
+                    uiCanvas.GetComponent<RectTransform>(),
+                    Input.mousePosition,
+                    uiCamera,
+                    out Vector3 worldPoint);
+
+                instance.transform.position = worldPoint;
                 break;
 
             default:
@@ -248,8 +261,14 @@ public class UIManager : MonoBehaviour
         TipsInstance = Instantiate(uiPrefTips, tipsLayer);
 
         //tips位置和角色绑定
-        TipsInstance.transform.position = Input.mousePosition;
+        RectTransformUtility.ScreenPointToWorldPointInRectangle(
+            uiCanvas.GetComponent<RectTransform>(),
+            Input.mousePosition,
+            uiCamera,
+            out Vector3 worldPoint);
+        TipsInstance.transform.position = worldPoint;
 
+        
         TipsInstance.GetComponentInChildren<Text>().text = tipsStr;
 
 

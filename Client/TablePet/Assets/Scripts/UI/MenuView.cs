@@ -73,48 +73,25 @@ public class MainMenu : MonoBehaviour
     }
 
 
+    /// <summary>
+    /// 菜单：打开todolist
+    /// </summary>
     public void OpenTodolist()
     {
         UIManager.Instance.Tips("暂未开发");
     }
 
 
+    /// <summary>
+    /// 菜单：退出游戏
+    /// </summary>
+    public void ExitGame()
+    {
+        UIManager.Instance.ShowMenu(false);
+        GameManager.Instance.GameQuit();
+    }
 
 
-    // void GetIP(out string iptext)
-    // {
-    //     UnityWebRequest request = UnityWebRequest.Get("https://api.map.baidu.com/location/ip?ip=111.206.214.37&coor=bd09ll&ak=JtK7R851zZbhBixtq55B9ORoVN8Vwtpl");
-    //     string ip = null;
-    //     request.SendWebRequest().completed += operation =>
-    //     {
-    //         if (request.result == UnityWebRequest.Result.Success)
-    //         {
-    //             ip = request.downloadHandler.text; // 解析JSON获取IP地址，例如使用JsonUtility或Newtonsoft.Json库
-    //         }
-    //         else
-    //         {
-    //             ip = "未知";
-    //             Debug.Log("Error: " + request.error);
-    //         }
-    //     };
-    //     iptext = ip;
-    // }
-    // void GetWeather(string apiKey, string location)
-    // {
-    //     string url = $"http://api.openweathermap.org/data/2.5/weather?q={location}&appid={apiKey}&units=metric"; // 使用metric单位获取摄氏度温度
-    //     UnityWebRequest request = UnityWebRequest.Get(url);
-    //     request.SendWebRequest().completed += operation =>
-    //     {
-    //         if (request.result == UnityWebRequest.Result.Success)
-    //         {
-    //             string json = request.downloadHandler.text;
-    //             WeatherResponse response = JsonConvert.DeserializeObject<WeatherResponse>(json); // 反序列化JSON到对象中，需要定义WeatherResponse类结构来匹配JSON数据结构
-    //             Debug.Log("Weather: " + response.weather[0].description + ", Temperature: " + response.main.temp + "°C"); // 打印天气描述和温度信息
-    //         }
-    //         else
-    //         {
-    //             Debug.Log("Error: " + request.error);
-    //         }
-    //     };
-    // }
+
+
 }

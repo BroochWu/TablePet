@@ -9,8 +9,12 @@ using UnityEngine.EventSystems;
 public class MainCharacter : MonoBehaviour
 
 {
+    public static MainCharacter Instance;
     public Animator animator;
     public LayerMask characterLayer;
+    public Cursor lookTarget;
+
+
     Camera mainCam;
 
 
@@ -19,7 +23,6 @@ public class MainCharacter : MonoBehaviour
     bool canMove;
 
     const float PADDING = 0.3f;
-    [SerializeField] Cursor lookTarget;
     Coroutine randomIdle;//协程 - 随机idle
     Coroutine checkCanEyesTrack;//协程 - 检测是否可以眼动
 
@@ -52,6 +55,17 @@ public class MainCharacter : MonoBehaviour
 
     void Awake()
     {
+
+        // 确保只有一个实例
+        if (Instance != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+
+
         mainCam = Camera.main;
 
         ResetAnimator();
@@ -267,6 +281,14 @@ public class MainCharacter : MonoBehaviour
         return;
     }
 
+
+    /// <summary>
+    /// 退出游戏时角色执行的事件
+    /// </summary>
+    public void OnGameQuitRole()
+    {
+        animator.SetTrigger("Hello");
+    }
 
 
     #region 角色创建时的方法组
