@@ -26,7 +26,7 @@ public class UIManager : MonoBehaviour
     public string uiPrefPath = "Prefabs/UI";
     //预制体名称
     const string tipsPrefabName = "CommonTips";
-    const string menuPrefabName = "MenuView";
+    public GameObject MenuviewObj;
 
 
     GameObject TipsInstance;
@@ -120,8 +120,8 @@ public class UIManager : MonoBehaviour
 
 
         //【可优化】如果是隐藏UI的话，为啥还得加载预制体？
-        GameObject obj = Resources.Load<GameObject>($"{uiPrefPath}/{menuPrefabName}");
-        BaseShowSingletonUI(obj, _isShow, UI_LAYER_TYPES.UI_LAYER);
+        if (MenuviewObj == null) MenuviewObj = Resources.Load<GameObject>($"{uiPrefPath}/Menu/MenuView");
+        BaseShowSingletonUI(MenuviewObj, _isShow, UI_LAYER_TYPES.UI_LAYER);
     }
 
 
@@ -286,7 +286,7 @@ public class UIManager : MonoBehaviour
     /// </summary>
     /// <param name="uI_LAYER_TYPES">uimanager的枚举</param>
     /// <returns></returns>
-    Transform GetUILayerTransformByEnums(UI_LAYER_TYPES uI_LAYER_TYPES)
+    public Transform GetUILayerTransformByEnums(UI_LAYER_TYPES uI_LAYER_TYPES)
     {
         switch (uI_LAYER_TYPES)
         {
@@ -299,6 +299,19 @@ public class UIManager : MonoBehaviour
                 Debug.Log("未指定UI层，使用默认UILAYER！");
                 return uiLayer;
         }
+    }
+
+
+    public Vector3 ScreenPosToUiPos(Vector3 vector3, bool clearZ)
+    {
+        RectTransformUtility.ScreenPointToWorldPointInRectangle(
+            uiCanvas.GetComponent<RectTransform>(),
+            vector3,
+            uiCamera,
+            out Vector3 worldPoint);
+
+        if (clearZ) worldPoint.z = 0;
+        return worldPoint;
     }
 
 }

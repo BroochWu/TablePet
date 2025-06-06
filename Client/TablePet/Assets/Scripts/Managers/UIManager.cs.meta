@@ -4,9 +4,8 @@ MonoImporter:
   externalObjects: {}
   serializedVersion: 2
   defaultReferences:
+  - MenuviewObj: {fileID: 4109676056976058214, guid: ec4b44dd96473ae4d8389bb184dabab0, type: 3}
   - uiPrefTips: {instanceID: 0}
-  - uiLayer: {instanceID: 0}
-  - tipsLayer: {instanceID: 0}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

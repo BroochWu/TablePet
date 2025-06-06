@@ -206,6 +206,7 @@ public class BaiduMapService : MonoBehaviour
         // 构建天气API请求URL
         // 添加了data_type=now参数，避免"缺少data_type字段"的错误
         string weatherUrl = $"https://api.map.baidu.com/weather/v1/?district_id={adcode}&data_type=now&ak={AK}";
+        
         Debug.Log($"请求天气API: {weatherUrl}");
 
         // 使用UnityWebRequest发起HTTP GET请求

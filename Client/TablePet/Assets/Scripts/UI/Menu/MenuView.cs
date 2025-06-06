@@ -14,9 +14,12 @@ public class MainMenu : MonoBehaviour
     public GameObject alermclock;
     public GameObject settings;
     public GameObject exit;
+    [Header("========Memo备忘录========")]
+    public GameObject menu_memo_window;
 
 
 
+    GameObject memoInstance;
     BaiduMapService mapService;
 
     void Awake()
@@ -74,9 +77,18 @@ public class MainMenu : MonoBehaviour
 
 
     /// <summary>
-    /// 菜单：打开todolist
+    /// 打开备忘录
     /// </summary>
-    public void OpenTodolist()
+    protected void OpenTodolist()
+    {
+        if (memoInstance == null) Instantiate(menu_memo_window, UIManager.Instance.GetUILayerTransformByEnums(UIManager.UI_LAYER_TYPES.UI_LAYER));
+    }
+
+
+    /// <summary>
+    /// 暂未开发
+    /// </summary>
+    public void NotNow()
     {
         UIManager.Instance.Tips("暂未开发");
     }
