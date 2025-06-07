@@ -4,9 +4,6 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using System.Collections.Generic;
 using System.IO;
-using System;
-using cfg;
-
 public class MenuMemoSystem : MonoBehaviour, IDragHandler, IEndDragHandler, IPointerDownHandler
 {
     [Header("UI References")]
