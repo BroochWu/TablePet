@@ -81,7 +81,11 @@ public class MainMenu : MonoBehaviour
     /// </summary>
     protected void OpenTodolist()
     {
-        if (memoInstance == null) Instantiate(menu_memo_window, UIManager.Instance.GetUILayerTransformByEnums(UIManager.UI_LAYER_TYPES.UI_LAYER));
+        if (memoInstance == null)
+            memoInstance = Instantiate(
+                menu_memo_window,
+                UIManager.Instance.GetUILayerTransformByEnums(UIManager.UI_LAYER_TYPES.UI_LAYER));
+        UIManager.Instance.ShowMenu(false);
     }
 
 

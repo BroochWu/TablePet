@@ -56,17 +56,6 @@ public class MenuMemoSystem : MonoBehaviour, IDragHandler, IPointerDownHandler
     void Update()
     {
         // 窗口缩放
-        if (isResizing)
-        {
-            Vector2 mouseDelta = UIManager.Instance.ScreenPosToUiPos(Input.mousePosition, true) - startDragPosition;
-            Vector2 newSize = startWindowSize + mouseDelta;
-
-            // 限制窗口大小
-            newSize.x = Mathf.Clamp(newSize.x, minWindowSize.x, maxWindowSize.x);
-            newSize.y = Mathf.Clamp(newSize.y, minWindowSize.y, maxWindowSize.y);
-
-            memoWindow.GetComponent<RectTransform>().sizeDelta = newSize;
-        }
 
         // 更新文本选择信息
         // UpdateSelectionInfo();
@@ -91,20 +80,38 @@ public class MenuMemoSystem : MonoBehaviour, IDragHandler, IPointerDownHandler
 
     public void OnDrag(PointerEventData eventData)
     {
-        Vector3 delta = UIManager.Instance.ScreenPosToUiPos(Input.mousePosition, true) - startDragPosition;
-        delta.z = 0;
-        // memoWindow.GetComponent<RectTransform>().localPosition = startWindowPosition + delta;
-        memoWindow.GetComponent<RectTransform>().position = startWindowPosition + delta;
+        if (isDragging)
+        {
+            Vector3 delta = UIManager.Instance.ScreenPosToUiPos(Input.mousePosition, true) - startDragPosition;
+            delta.z = 0;
+            // memoWindow.GetComponent<RectTransform>().localPosition = startWindowPosition + delta;
+            memoWindow.GetComponent<RectTransform>().position = startWindowPosition + delta;
 
-        Vector3 newPos = memoWindow.GetComponent<RectTransform>().localPosition;
-        newPos.z = 0;
-        memoWindow.transform.localPosition = newPos;
-        Debug.Log("startWindowPosition" + startWindowPosition + "delta" + delta + "pos" + memoWindow.GetComponent<RectTransform>().position);
+            Vector3 newPos = memoWindow.GetComponent<RectTransform>().localPosition;
+            newPos.z = 0;
+            memoWindow.transform.localPosition = newPos;
+            Debug.Log("startWindowPosition" + startWindowPosition + "delta" + delta + "pos" + memoWindow.GetComponent<RectTransform>().position);
+        }
+        if (isResizing)
+        {
+            Vector2 mouseDelta = UIManager.Instance.ScreenPosToUiPos(Input.mousePosition, true) - startDragPosition;
+            Vector2 newSize = startWindowSize + mouseDelta;
 
+            // 限制窗口大小
+            newSize.x = Mathf.Clamp(newSize.x, minWindowSize.x, maxWindowSize.x);
+            newSize.y = Mathf.Clamp(newSize.y, minWindowSize.y, maxWindowSize.y);
+
+            memoWindow.GetComponent<RectTransform>().sizeDelta = newSize;
+        }
     }
 
-    public void OnPointerExit(PointerEventData eventData)
+    // public void OnPointerExit(PointerEventData eventData)
+    // {
+    // }
+
+    void OnMouseUp()
     {
+
         isDragging = false;
         isResizing = false;
     }

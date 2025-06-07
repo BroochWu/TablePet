@@ -11,6 +11,7 @@ public class MenuMemoParagraph : MonoBehaviour, IPointerEnterHandler, IPointerEx
     public InputField titleInput;
     public TMP_InputField contentInput;
     public TextMeshProUGUI strikethroughText;
+    public TextMeshProUGUI trueDescText;
     public Button deleteButton;
 
     private MenuMemoSystem memoSystem;
@@ -21,9 +22,10 @@ public class MenuMemoParagraph : MonoBehaviour, IPointerEnterHandler, IPointerEx
         memoSystem = system;
 
         // 设置初始值
+        deleteButton.gameObject.SetActive(false);
         titleInput.text = "新段落 " + (memoSystem.transform.childCount + 1);
-        contentInput.text = "";
         completionToggle.isOn = false;
+        strikethroughText.gameObject.SetActive(false);
         UpdateStrikethrough();
 
         // 添加事件监听
@@ -52,6 +54,7 @@ public class MenuMemoParagraph : MonoBehaviour, IPointerEnterHandler, IPointerEx
     private void UpdateStrikethrough()
     {
         strikethroughText.gameObject.SetActive(isCompleted);
+        trueDescText.enabled = !isCompleted;
         strikethroughText.text = contentInput.text;
     }
 
