@@ -24,6 +24,11 @@ public class MenuMemoParagraph : MonoBehaviour, IPointerEnterHandler, IPointerEx
         // 设置初始值
         deleteButton.gameObject.SetActive(false);
         titleInput.text = "新段落 " + (memoSystem.transform.childCount + 1);
+        contentInput.text = "";
+        Debug.Log("memoSystem.transform.childCount" + memoSystem.transform.childCount);
+
+        GetComponent<SetRectTransform>().target = memoSystem.contentParent.GetComponent<RectTransform>();
+
         completionToggle.isOn = false;
         strikethroughText.gameObject.SetActive(false);
         UpdateStrikethrough();

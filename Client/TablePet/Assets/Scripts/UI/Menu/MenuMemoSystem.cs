@@ -7,7 +7,7 @@ using System.IO;
 using System;
 using cfg;
 
-public class MenuMemoSystem : MonoBehaviour, IDragHandler, IPointerDownHandler
+public class MenuMemoSystem : MonoBehaviour, IDragHandler, IEndDragHandler, IPointerDownHandler
 {
     [Header("UI References")]
     public GameObject memoWindow;
@@ -56,7 +56,7 @@ public class MenuMemoSystem : MonoBehaviour, IDragHandler, IPointerDownHandler
     void Update()
     {
         // 窗口缩放
-
+        Debug.Log("resize:" + isResizing + "  drag:" + isDragging);
         // 更新文本选择信息
         // UpdateSelectionInfo();
     }
@@ -65,6 +65,7 @@ public class MenuMemoSystem : MonoBehaviour, IDragHandler, IPointerDownHandler
     {
         if (eventData.pointerCurrentRaycast.gameObject == resizeHandle.gameObject)
         {
+            //缩放大小
             isResizing = true;
             startDragPosition = UIManager.Instance.ScreenPosToUiPos(Input.mousePosition, true);
             startWindowSize = memoWindow.GetComponent<RectTransform>().sizeDelta;
@@ -90,18 +91,31 @@ public class MenuMemoSystem : MonoBehaviour, IDragHandler, IPointerDownHandler
             Vector3 newPos = memoWindow.GetComponent<RectTransform>().localPosition;
             newPos.z = 0;
             memoWindow.transform.localPosition = newPos;
-            Debug.Log("startWindowPosition" + startWindowPosition + "delta" + delta + "pos" + memoWindow.GetComponent<RectTransform>().position);
         }
         if (isResizing)
         {
             Vector2 mouseDelta = UIManager.Instance.ScreenPosToUiPos(Input.mousePosition, true) - startDragPosition;
-            Vector2 newSize = startWindowSize + mouseDelta;
+            mouseDelta.y = -mouseDelta.y;
+            Vector2 newSize = startWindowSize + 100 * mouseDelta;
 
             // 限制窗口大小
             newSize.x = Mathf.Clamp(newSize.x, minWindowSize.x, maxWindowSize.x);
             newSize.y = Mathf.Clamp(newSize.y, minWindowSize.y, maxWindowSize.y);
 
             memoWindow.GetComponent<RectTransform>().sizeDelta = newSize;
+            // var i = 0;
+            // foreach (Transform child in contentParent)
+            // {
+            //     child.GetComponent<SetRectTransform>().ResetRect();
+            //     if (i <= 5)
+            //     {
+            //         i++;
+            //         continue;
+            //     }
+            //     i = 0;
+            //     break;
+            // }
+
         }
     }
 
@@ -109,9 +123,10 @@ public class MenuMemoSystem : MonoBehaviour, IDragHandler, IPointerDownHandler
     // {
     // }
 
-    void OnMouseUp()
+    public void OnEndDrag(PointerEventData eventData)
     {
 
+        Debug.Log("OnEndDrag");
         isDragging = false;
         isResizing = false;
     }
@@ -121,6 +136,7 @@ public class MenuMemoSystem : MonoBehaviour, IDragHandler, IPointerDownHandler
         GameObject newParaObj = Instantiate(paragraphPrefab, contentParent);
         MenuMemoParagraph newPara = newParaObj.GetComponent<MenuMemoParagraph>();
         newPara.Initialize(this);
+        //newPara.GetComponent<SetRectTransform>().target = contentParent.GetComponent<RectTransform>();
         paragraphs.Add(newPara);
     }
 
@@ -182,6 +198,9 @@ public class MenuMemoSystem : MonoBehaviour, IDragHandler, IPointerDownHandler
 
         string json = JsonUtility.ToJson(data, true);
         File.WriteAllText(savePath, json);
+
+
+        UIManager.Instance.Tips("保存成功喵！");
 
         Debug.Log("Memo saved to: " + savePath);
     }

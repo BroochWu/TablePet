@@ -707,7 +707,6 @@ GameObject:
   - component: {fileID: 2448745141541318706}
   - component: {fileID: 2957732814083511662}
   - component: {fileID: 4382718718445842079}
-  - component: {fileID: 6474329225667138806}
   m_Layer: 5
   m_Name: StrikethroughText
   m_TagString: Untagged
@@ -833,21 +832,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &6474329225667138806
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3980860213742924087}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 348c7aa95997d65448c09069f3755542, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  lineThickness: 3
-  lineColor: {r: 1, g: 0, b: 0, a: 1}
-  offsetY: 0
 --- !u!1 &4226882418738758327
 GameObject:
   m_ObjectHideFlags: 0
@@ -1666,6 +1650,7 @@ GameObject:
   - component: {fileID: 839933800029607422}
   - component: {fileID: 6887897033018105355}
   - component: {fileID: 5111958284698217121}
+  - component: {fileID: 2672020155814860728}
   m_Layer: 5
   m_Name: MenuMemoParagraph
   m_TagString: Untagged
@@ -1750,3 +1735,18 @@ MonoBehaviour:
   strikethroughText: {fileID: 4382718718445842079}
   trueDescText: {fileID: 8249392078150964930}
   deleteButton: {fileID: 3781514200577334013}
+--- !u!114 &2672020155814860728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9089196931497560178}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bde4a981cdfd244e98c0b338518f335, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  target: {fileID: 0}
+  setWidth: 1
+  setHeight: 0
