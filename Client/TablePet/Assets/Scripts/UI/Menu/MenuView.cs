@@ -11,6 +11,7 @@ public class MainMenu : MonoBehaviour
     public GameObject calendar_time;
     public GameObject calendar_weather;
     public GameObject calendar_Temperature;
+    public Animator calendar_image_weather;
     public GameObject todolist;
     public GameObject alermclock;
     public GameObject settings;
@@ -50,7 +51,11 @@ public class MainMenu : MonoBehaviour
     }
 
 
-
+    /// <summary>
+    /// 将日期拆成日期+时间
+    /// </summary>
+    /// <param name="date"></param>
+    /// <param name="time"></param>
     void SplitDate(out string date, out string time)
     {
         date = "";

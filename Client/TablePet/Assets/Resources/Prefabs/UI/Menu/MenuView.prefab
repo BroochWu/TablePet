@@ -708,8 +708,9 @@ GameObject:
   - component: {fileID: 4571300047854732155}
   - component: {fileID: 4180112209158206298}
   - component: {fileID: 1136957794761638863}
+  - component: {fileID: 4832485172416368846}
   m_Layer: 5
-  m_Name: Image
+  m_Name: ImageWeather
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -772,6 +773,28 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!95 &4832485172416368846
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2674197788617470098}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: f63f29a7b6dc89a44b284a0083be57bf, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2751443228015418130
 GameObject:
   m_ObjectHideFlags: 0
@@ -1304,6 +1327,7 @@ MonoBehaviour:
   calendar_time: {fileID: 1019194410735397100}
   calendar_weather: {fileID: 3339758552627468802}
   calendar_Temperature: {fileID: 8494805903354908965}
+  calendar_image_weather: {fileID: 4832485172416368846}
   todolist: {fileID: 2237742436927081144}
   alermclock: {fileID: 8450692540061553500}
   settings: {fileID: 2912450893183518408}
