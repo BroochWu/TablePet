@@ -14,17 +14,26 @@ namespace cfg
 {
 public partial class Tables
 {
+    /// <summary>
+    /// 全局常量表
+    /// </summary>
     public Tbcom.GlobalParam GlobalParam {get; }
+    /// <summary>
+    /// 菜单-天气动画对应
+    /// </summary>
+    public TbMenu.MenuAnim MenuAnim {get; }
 
     public Tables(System.Func<string, JSONNode> loader)
     {
         GlobalParam = new Tbcom.GlobalParam(loader("com_global_param"));
+        MenuAnim = new TbMenu.MenuAnim(loader("menu_anim"));
         ResolveRef();
     }
     
     private void ResolveRef()
     {
         GlobalParam.ResolveRef(this);
+        MenuAnim.ResolveRef(this);
     }
 }
 

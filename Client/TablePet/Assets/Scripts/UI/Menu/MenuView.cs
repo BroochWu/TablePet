@@ -45,25 +45,28 @@ public class MainMenu : MonoBehaviour
 
     void SetDateAndTime()
     {
-        SplitDate(out date, out time);
-        calendar_date.GetComponent<Text>().text = date;
-        calendar_time.GetComponent<Text>().text = time;
+        calendar_date.GetComponent<Text>().text = DateTime.Now.GetDateTimeFormats('D')[0].ToString();
+        calendar_time.GetComponent<Text>().text = DateTime.Now.ToString("T");
+
+        // SplitDate(out date, out time);
+        // calendar_date.GetComponent<Text>().text = date;
+        // calendar_time.GetComponent<Text>().text = time;
     }
 
 
-    /// <summary>
-    /// 将日期拆成日期+时间
-    /// </summary>
-    /// <param name="date"></param>
-    /// <param name="time"></param>
-    void SplitDate(out string date, out string time)
-    {
-        date = "";
-        time = "";
-        string[] parts = DateTime.Now.ToString().Split(' ', 2);
-        date = parts[0];
-        time = parts[1];
-    }
+    // /// <summary>
+    // /// 将日期拆成日期+时间
+    // /// </summary>
+    // /// <param name="date"></param>
+    // /// <param name="time"></param>
+    // void SplitDate(out string date, out string time)
+    // {
+    //     date = "";
+    //     time = "";
+    //     string[] parts = DateTime.Now.ToString().Split(' ', 2);
+    //     date = parts[0];
+    //     time = parts[1];
+    // }
 
 
     void GetCalendar()
@@ -88,6 +91,7 @@ public class MainMenu : MonoBehaviour
                 calendar_ip.GetComponent<Text>().text = "未知";
                 calendar_weather.GetComponent<Text>().text = "晴";
             }
+            SetWeatherImage(calendar_weather.GetComponent<Text>().text);
         }
         else
         {
@@ -100,6 +104,31 @@ public class MainMenu : MonoBehaviour
         //已知的每可能3天请求一次
         //百度地图个人开发者一天只能请求5000次
     }
+
+    /// <summary>
+    /// 根据当前天气，设置对应的天气动画
+    /// </summary>
+    void SetWeatherImage(string str)
+    {
+        try
+        {
+            calendar_image_weather.Play(cfg.Tables.tb.MenuAnim.Get(str)?.AnimclipName ?? cfg.Tables.tb.MenuAnim.DataList[0].AnimclipName);
+
+        }
+        catch
+        {
+            Debug.LogWarning($"对应天气未配表: {str}，执行默认的天气动画：{cfg.Tables.tb.MenuAnim.DataList[0].AnimclipName}");
+            calendar_image_weather.Play(cfg.Tables.tb.MenuAnim.DataList[0].AnimclipName);
+
+
+        }
+    }
+
+
+
+
+
+
 
 
     /// <summary>
