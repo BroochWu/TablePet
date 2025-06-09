@@ -50,13 +50,13 @@ public class MenuMemoSystem : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
 
     }
 
-    void Update()
-    {
-        // 窗口缩放
-        Debug.Log("resize:" + isResizing + "  drag:" + isDragging);
-        // 更新文本选择信息
-        // UpdateSelectionInfo();
-    }
+    // void Update()
+    // {
+    //     // 窗口缩放
+    //     Debug.Log("resize:" + isResizing + "  drag:" + isDragging);
+    //     // 更新文本选择信息
+    //     // UpdateSelectionInfo();
+    // }
 
     public void OnPointerDown(PointerEventData eventData)
     {

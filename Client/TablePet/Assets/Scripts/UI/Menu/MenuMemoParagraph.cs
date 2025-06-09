@@ -27,7 +27,7 @@ public class MenuMemoParagraph : MonoBehaviour, IPointerEnterHandler, IPointerEx
         contentInput.text = "";
         Debug.Log("memoSystem.transform.childCount" + memoSystem.transform.childCount);
 
-        GetComponent<SetRectTransform>().target = memoSystem.contentParent.GetComponent<RectTransform>();
+        //GetComponent<SetRectTransform>().target = memoSystem.contentParent.GetComponent<RectTransform>();
 
         completionToggle.isOn = false;
         strikethroughText.gameObject.SetActive(false);
