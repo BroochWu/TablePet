@@ -851,8 +851,8 @@ MonoBehaviour:
   addButton: {fileID: 5231889826262091584}
   saveButton: {fileID: 5919154505072438700}
   closeButton: {fileID: 2491219057412053361}
-  minWindowSize: {x: 400, y: 300}
-  maxWindowSize: {x: 800, y: 600}
+  minWindowSize: {x: 300, y: 200}
+  maxWindowSize: {x: 800, y: 800}
 --- !u!1 &5888848452361289729
 GameObject:
   m_ObjectHideFlags: 0

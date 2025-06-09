@@ -6,8 +6,9 @@ public class MainMenu : MonoBehaviour
 {
     [Header("========按钮组========")]
     public GameObject calendar;
-    public GameObject calendar_date;
     public GameObject calendar_ip;
+    public GameObject calendar_date;
+    public GameObject calendar_time;
     public GameObject calendar_weather;
     public GameObject calendar_Temperature;
     public GameObject todolist;
@@ -21,6 +22,7 @@ public class MainMenu : MonoBehaviour
 
     GameObject memoInstance;
     BaiduMapService mapService;
+    string date, time;
 
     void Awake()
     {
@@ -30,13 +32,32 @@ public class MainMenu : MonoBehaviour
 
     void Start()
     {
-        calendar_date.GetComponent<Text>().text = DateTime.Now.ToString();
+        SetDateAndTime();
         GetCalendar();
     }
 
     void Update()
     {
-        calendar_date.GetComponent<Text>().text = DateTime.Now.ToString();
+        // calendar_time.GetComponent<Text>().text = DateTime.Now.TimeOfDay.ToString();
+        SetDateAndTime();
+    }
+
+    void SetDateAndTime()
+    {
+        SplitDate(out date, out time);
+        calendar_date.GetComponent<Text>().text = date;
+        calendar_time.GetComponent<Text>().text = time;
+    }
+
+
+
+    void SplitDate(out string date, out string time)
+    {
+        date = "";
+        time = "";
+        string[] parts = DateTime.Now.ToString().Split(' ', 2);
+        date = parts[0];
+        time = parts[1];
     }
 
 

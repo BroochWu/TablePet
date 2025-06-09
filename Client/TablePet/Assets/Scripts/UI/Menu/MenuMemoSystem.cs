@@ -91,6 +91,7 @@ public class MenuMemoSystem : MonoBehaviour, IDragHandler, IEndDragHandler, IPoi
         }
         if (isResizing)
         {
+            isDragging = false;
             Vector2 mouseDelta = UIManager.Instance.ScreenPosToUiPos(Input.mousePosition, true) - startDragPosition;
             mouseDelta.y = -mouseDelta.y;
             Vector2 newSize = startWindowSize + 100 * mouseDelta;
